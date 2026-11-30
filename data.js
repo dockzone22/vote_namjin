@@ -91,7 +91,7 @@ window.SITE_DATA = {
   },
   // 세부 공약은 확정되면 details 배열에 { title, description } 항목으로 추가합니다.
   pledges7: [
-    { id: 'education', no: '01', field: '교육', title: '가르침이 존중받고 세계와 미래로 열리는 교육', details: [] },
+    { id: 'education', no: '01', field: '교육', title: '가르침이 존중받고 세계와 미래로 열리는 교육', details: [추가예정] },
     { id: 'research', no: '02', field: '연구', title: '꿈을 실현하는 연구, 세계와 경쟁하는 연구', details: [] },
     { id: 'student-growth', no: '03', field: '학생성장', title: '소통으로 설계하고 실천으로 완성하는 학생성장', details: [] },
     { id: 'future-campus', no: '04', field: '미래캠퍼스', title: '100년 캠퍼스, 다음 100년을 꿈꾸는 미래캠퍼스', featured: true, details: [] },
