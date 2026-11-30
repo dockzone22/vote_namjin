@@ -20,11 +20,10 @@ window.SITE_DATA = {
     { title: '직원분들께', url: '' },
     { title: '학생분들께', url: '' }
   ],
-  // 왜 남진인가? 3개 분야
+  // 왜 남진인가? 2개 분야
   why: [
-    { id: 'seoul', title: '서울시', description: '[서울시 관련 경력 및 설명]' },
-    { id: 'public', title: '공공기관', description: '[공공기관 관련 경력 및 설명]' },
-    { id: 'uos', title: '서울시립대', description: '[서울시립대 관련 경력 및 설명]' }
+    { id: 'uos', title: '대학을 깊이 이해하는 경험', description: '약 24년간 교육과 연구, 대학 행정의 현장에서 서울시립대학교와 함께해 왔습니다. 기획처장과 연구·산학협력 보직을 맡고 대형 교육·연구사업을 이끌며 대학의 미래를 준비했습니다. 현장에서 쌓은 이해와 실행력으로 우리 대학에 필요한 변화를 만들어 내겠습니다.' },
+    { id: 'public', title: '대학의 가능성을 넓히는 연결', description: '서울시의 비전과 실천전략을 함께 만들며 중앙정부·지자체·공공기관·민간기업과 긴밀한 협력관계를 쌓아 왔습니다. 언제든 마주 앉아 대학의 과제를 논의할 수 있는 협력 기반을 우리 대학의 성장으로 연결하겠습니다. 필요한 재원과 공간 확보에 총장이 앞장서고, 그 성과는 구성원 모두에게 돌아가도록 하겠습니다.' }
   ],
   // 학력
   education: [
@@ -32,14 +31,15 @@ window.SITE_DATA = {
     { degree: '석사', school: '서울시립대학교', major: '도시공학과(공학석사)' },
     { degree: '박사', school: '일본 요코하마국립대학교', major: '도시계획학(공학박사)' }
   ],
-  // 분야별 경력
+  // 분야별 경력: 대표 경력으로 강조할 항목에 featured: true를 추가하세요.
   journey: [
     {
       id: 'uos',
       label: '서울시립대',
       items: [
-        { period: '2002.12 – 현재', title: '서울시립대학교 도시공학과 교수' },
-        { period: '2020.09 – 현재', title: '4단계 BK21 미래혁신성장 스마트시티 교육연구단 단장 ' },
+        { period: '2002.12 – 현재', title: '서울시립대학교 도시공학과 교수', featured: true },
+        { period: '2020.09 – 현재', title: '4단계 BK21 미래혁신성장 스마트시티 교육연구단 단장', featured: true },
+        { period: '2019.04 – 2023.12', title: '국토교통부 스마트시티 혁신인재육성사업 사업책임자', featured: true },
         { period: '2017.03 – 2019.02', title: '서울시립대학교 기획처장' },
         { period: '2011.09 – 2013.06', title: '서울시립대학교 연구부처장 및 산학협력부단장' },        
         { period: '2007.03 – 2009.02', title: '서울시립대학교 도시과학연구원 기획부장' }
@@ -49,13 +49,14 @@ window.SITE_DATA = {
       id: 'gov',
       label: '중앙정부·지자체',
       items: [
+        { period: '2026.06 – 현재', title: 'G3 서울플랜 기획위원회 균형발전특별분과 위원장', featured: true },
+        { period: '2026.07 – 현재', title: '서울시 도시건축공동위원회 위원', featured: true },
+        { period: '2025.12 – 현재', title: '서울특별시 도시계획위원회 위원', featured: true },
+        { period: '2020.11 – 2022.11', title: '서울특별시 도시계획위원회 위원' },
         { period: '2026.11 – 현재', title: '서울시 청년미래타운 총괄계획가' },
-        { period: '2026.07 – 현재', title: '국토교통부 국토교통 규제합리화 위원회 위원' },
-        { period: '2026.07 – 현재', title: '서울시 도시건축공동위원회 위원' },
-        { period: '2026.06 – 현재', title: 'G3 서울플랜 기획위원회 균형발전특별분과 위원장' },
+        { period: '2026.07 – 현재', title: '국토교통부 국토교통 규제합리화 위원회 위원' },        
         { period: '2023.07 – 현재', title: '국무총리실 제주특별자치도지원위원회 위원' },
-        { period: '2020.11 – 현재', title: '국토교통부 공공주택통합심의위원회 위원' }, 
-        { period: '2020.11 – 현재', title: '서울특별시 도시계획위원회 위원' },    
+        { period: '2020.11 – 현재', title: '국토교통부 공공주택통합심의위원회 위원' },             
         { period: '2022.05 – 2025.12', title: '서울특별시 도시경쟁력 포럼 전문가 위원' },   
         { period: '2021.12 – 2025.12', title: '산업통상자원부 노후거점산업단지 경쟁력강화 추진위원회 위원' }      
       ]
@@ -64,11 +65,11 @@ window.SITE_DATA = {
       id: 'public',
       label: '공공기관',
       items: [
+        { period: '2022.05 – 2026.09', title: '서울주택도시공사(SH) 비상임이사 및 이사회 의장', featured: true },
         { period: '2025.05 – 현재', title: '서울교통공사 사업개발 자문위원단 자문위원' },
         { period: '2022.01 – 현재', title: '한국토지주택공사(LH) 기술심사평가 위원' },
         { period: '2019.01 – 현재', title: '경기도시공사(GH) 기술자문위원회 위원' },
         { period: '2023.07 – 2025.06', title: '한국토지주택공사(LH) 경영투자심사위원회 외부위원' },
-        { period: '2022.05 – 2026.09', title: '서울주택도시공사(SH) 비상임이사 및 이사회 의장' },
         { period: '2020.05 – 2022.05', title: '서울연구원 연구자문위원회 위원' }
       ]
     },
@@ -109,8 +110,8 @@ window.SITE_DATA = {
   cardNews: [],
   // president_assets 폴더에 PDF를 넣고 url에 './president_assets/파일명.pdf'를 지정하면 다운로드 버튼이 활성화됩니다.
   downloads: [
-    { title: '남진 총장 후보자 공약집 (전체본)', format: 'PDF', size: '준비 중', url: './president_assets/261126_공약집시안_압축.pdf' },
-    { title: '후보자 이력 및 비전 선언문 요약본', format: 'PDF', size: '준비 중', url: '' },
+    { title: '남진 총장 후보자 공약집 (전체본)', format: 'PDF', size: ' ', url: './president_assets/261126_공약집시안_압축.pdf' },
+    { title: '발전계획서', format: 'PDF', size: '준비 중', url: '' },
     { id: 'statement', title: '총장선거 입후보 소견서', format: 'PDF', size: '', url: './president_assets/261124_입후보소견서.pdf' }
   ],
   archive: [

@@ -132,12 +132,12 @@ if (!isStatementPage) {
     });
   }
 
-  // (2) 왜 남진인가? 3개 분야
+  // (2) 왜 남진인가? 카드 렌더링
   if (Array.isArray(data.why) && document.getElementById('why-branches')) {
-    setHTML('why-branches', data.why.map(item => `
+    setHTML('why-branches', data.why.map((item, index) => `
       <article class="branch-card" id="why-${escapeHTML(item.id)}">
         <div class="branch-header">
-          <h3>${escapeHTML(item.title)}</h3>
+          <h3>${index + 1}. ${escapeHTML(item.title)}</h3>
         </div>
         <div class="branch-body">
           <p>${escapeHTML(item.description)}</p>
@@ -173,7 +173,7 @@ if (!isStatementPage) {
         tabindex="0"${index === 0 ? '' : ' hidden'}>
         <div class="journey-career-list">
           ${category.items.map(item => `
-            <article class="journey-item">
+            <article class="journey-item${item.featured === true ? ' journey-item--featured' : ''}">
               <span class="journey-period">${escapeHTML(item.period)}</span>
               <h4 class="journey-title">${escapeHTML(item.title)}</h4>
             </article>
