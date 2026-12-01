@@ -70,11 +70,11 @@ function setup(changeData = () => {}) {
   return { hero, cards, buttons, player, title, link, dialog, listeners, warnings };
 }
 
-test("representative player attempts muted autoplay and missing audience links stay disabled", () => {
+test("representative player attempts autoplay with sound and missing audience links stay disabled", () => {
   const { hero, cards } = setup(data => {
     data.audienceVideos.forEach(video => { video.url = ""; });
   });
-  assert.equal(hero.player.src, "https://www.youtube.com/embed/jgwUU38TEPQ?autoplay=1&mute=1");
+  assert.equal(hero.player.src, "https://www.youtube.com/embed/jgwUU38TEPQ?autoplay=1");
   assert.match(hero.player.allow, /\bautoplay\b/);
   assert.equal(hero.player.title, "남진 총장 후보 대표 영상");
   assert.equal((cards.innerHTML.match(/ disabled>/g) || []).length, 3);
