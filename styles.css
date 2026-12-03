@@ -121,6 +121,7 @@ main { margin-left: var(--sidebar); }
   font-weight: 600;
 }
 .sidebar-footer { margin-top: auto; }
+.sidebar-social a { gap: 6px; }
 .sidebar-social:not(:empty) { padding-top: 36px; }
 .sidebar-social:not(:empty) + .sidebar-bottom { padding-top: 16px; }
 .sidebar-bottom {

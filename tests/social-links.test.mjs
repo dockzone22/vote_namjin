@@ -45,8 +45,8 @@ test('social links render above the sidebar text on both pages only when configu
       site.socialLinks[0].url = 'https://example.com/instagram?x=1&y=2';
       site.socialLinks[1].url = 'https://example.com/youtube';
     });
-    assert.match(configured.social.innerHTML, /href="https:\/\/example\.com\/instagram\?x=1&amp;y=2" target="_blank" rel="noopener noreferrer">Instagram<\/a>/);
-    assert.match(configured.social.innerHTML, /href="https:\/\/example\.com\/youtube" target="_blank" rel="noopener noreferrer">YouTube<\/a>/);
+    assert.match(configured.social.innerHTML, /href="https:\/\/example\.com\/instagram\?x=1&amp;y=2" target="_blank" rel="noopener noreferrer">Instagram<span aria-hidden="true">↗<\/span><\/a>/);
+    assert.match(configured.social.innerHTML, /href="https:\/\/example\.com\/youtube" target="_blank" rel="noopener noreferrer">YouTube<span aria-hidden="true">↗<\/span><\/a>/);
     assert.ok(configured.social.innerHTML.indexOf('Instagram') < configured.social.innerHTML.indexOf('YouTube'));
     assert.doesNotMatch(configured.social.innerHTML, /class="active"|aria-current/);
     assert.match(configured.menu.innerHTML, /#why/);

@@ -156,7 +156,7 @@ window.SITE_DATA = {
   cardNews: [],
   // president_assets 폴더에 PDF를 넣고 url에 './president_assets/파일명.pdf'를 지정하면 다운로드 버튼이 활성화됩니다.
   downloads: [
-    { id: 'pledge-book', title: '남진 총장 후보자 공약집 (전체본)', format: 'PDF', size: ' ', url: './president_assets/남진_공약집_261130.pdf' },
+    { id: 'pledge-book', title: '남진 총장 후보자 공약집 (전체본)', format: 'PDF', size: ' ', url: './president_assets/선거공보_공약집_온라인_남진.pdf' },
     { id: 'statement', title: '총장선거 입후보 소견서', format: 'PDF', size: '', url: './president_assets/남진_입후보소견서.pdf' }
   ],
   archive: [

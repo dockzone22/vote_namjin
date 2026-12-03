@@ -50,7 +50,7 @@ if (Array.isArray(data.socialLinks) && document.getElementById('social-links')) 
       console.warn('유효하지 않은 SNS 채널 주소입니다.');
       return '';
     }
-    return `<a href="${escapeHTML(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.label)}</a>`;
+    return `<a href="${escapeHTML(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.label)}<span aria-hidden="true">↗</span></a>`;
   }).join(''));
 }
 
