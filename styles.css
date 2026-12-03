@@ -76,6 +76,7 @@ main { margin-left: var(--sidebar); }
   justify-content: space-between;
   margin-bottom: 24px;
 }
+.sidebar-top, .sidebar > nav, .sidebar-footer { flex-shrink: 0; }
 .brand-link {
   display: flex;
   flex-direction: column;
@@ -102,7 +103,7 @@ main { margin-left: var(--sidebar); }
   letter-spacing: -0.02em;
 }
 .sidebar nav ul { list-style: none; padding: 0; margin: 0; }
-.sidebar nav a {
+.sidebar nav a, .sidebar-social a {
   display: flex;
   align-items: center;
   min-height: 46px;
@@ -112,15 +113,17 @@ main { margin-left: var(--sidebar); }
   border-left: 3px solid transparent;
   transition: background var(--ease), color var(--ease);
 }
-.sidebar nav a:hover { background: #123453; color: #fff; }
+.sidebar nav a:hover, .sidebar-social a:hover { background: #123453; color: #fff; }
 .sidebar nav a.active {
   background: var(--blue);
   color: #fff;
   border-left-color: #56b6f7;
   font-weight: 600;
 }
+.sidebar-footer { margin-top: auto; }
+.sidebar-social:not(:empty) { padding-top: 36px; }
+.sidebar-social:not(:empty) + .sidebar-bottom { padding-top: 16px; }
 .sidebar-bottom {
-  margin-top: auto;
   padding: 36px 14px 0;
   color: #c9d8e7;
   font-size: 15.5px;
@@ -177,10 +180,6 @@ main { margin-left: var(--sidebar); }
 .tinted { background: var(--pale); }
 
 .section-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
   margin-bottom: 48px;
 }
 .eyebrow {
@@ -191,15 +190,9 @@ main { margin-left: var(--sidebar); }
   letter-spacing: 0.12em;
   margin-bottom: 12px;
 }
-.section-heading > p {
-  font-size: 18px;
-  color: var(--muted);
-  padding-bottom: 4px;
-  margin: 0;
-}
 
 /* -----------------------------------------
-   01. 홈 (Hero: 슬로건, 대표 영상, 버튼)
+   01. 홈 (Hero: 슬로건, 대표 영상)
 ----------------------------------------- */
 .hero {
   position: relative;
@@ -258,12 +251,6 @@ main { margin-left: var(--sidebar); }
   line-height: 1.7;
   margin-bottom: 0;
 }
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
 .video-placeholder {
   aspect-ratio: 16 / 9;
   background: var(--navy);
@@ -1201,7 +1188,6 @@ footer {
   padding-bottom: 90px;
 }
 footer strong { font-size: 24px; color: var(--navy); }
-footer > span { margin-left: auto; font-size: 12px; }
 
 .back-top {
   position: fixed;
@@ -1330,12 +1316,7 @@ footer > span { margin-left: auto; font-size: 12px; }
   .mobile-header { padding: 0 20px; }
   .section { padding: 64px 20px; }
   .section-heading {
-    display: block;
     margin-bottom: 32px;
-  }
-  .section-heading > p {
-    margin-top: 14px;
-    font-size: 16px;
   }
 
   /* Hero 모바일 */
@@ -1409,7 +1390,6 @@ footer > span { margin-left: auto; font-size: 12px; }
     flex-wrap: wrap;
     gap: 16px 24px;
   }
-  footer > span { width: 100%; margin-left: 0; }
   .back-top {
     right: 16px;
     bottom: max(16px, env(safe-area-inset-bottom));

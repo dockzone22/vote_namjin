@@ -31,11 +31,14 @@
     <button id="menu-close" aria-label="메뉴 닫기">×</button>
   </div>
   <nav aria-label="주 메뉴" id="menu"></nav>
-  <div class="sidebar-bottom">겸허히 듣고,<br>함께 바꾸고,<br>더 높이 도약하는 총장</div>
+  <div class="sidebar-footer">
+    <div id="social-links" class="sidebar-social"></div>
+    <div class="sidebar-bottom">겸허히 듣고,<br>함께 바꾸고,<br>더 높이 도약하는 총장</div>
+  </div>
 </aside>
 
 <main id="main" tabindex="-1">
-  <!-- 01. 홈: 슬로건, 대표 영상, 버튼, 대상별 영상 -->
+  <!-- 01. 홈: 슬로건, 대표 영상, 대상별 영상 -->
   <section id="home" class="hero" aria-labelledby="hero-title">
     <div class="hero-top">
       <div class="hero-copy">
@@ -59,10 +62,6 @@
         </div>
       </div>
     </div>
-    <div class="hero-actions">
-      <a class="button primary" href="#pledges">7대 목표, 22대 전략 <span>↓</span></a>
-      <a id="statement-link" class="button secondary" href="./statement.html" target="_blank" rel="noopener noreferrer">소견서 <span>→</span></a>
-    </div>
     <div id="audience-videos" class="audience-videos" aria-label="대상별 영상"></div>
   </section>
 
@@ -73,7 +72,6 @@
         <span class="eyebrow">01 / WHY NAM JIN</span>
         <h2>왜 남진인가?</h2>
       </div>
-      <p>도시와 행정, 학문을 아우르는 준비된 총장</p>
     </div>
     <div id="why-branches" class="tree-branches"></div>
     <div id="president-vision" class="president-vision"></div>
@@ -86,7 +84,6 @@
         <span class="eyebrow">02 / JOURNEY</span>
         <h2>걸어온 길</h2>
       </div>
-      <p>서울시립대학교와 함께 성장해 온 전문성과 리더십의 발자취</p>
     </div>
     <div class="journey-layout">
       <section class="journey-education" aria-labelledby="journey-education-title">
@@ -111,7 +108,6 @@
         <span class="eyebrow">03 / PLEDGES</span>
         <h2>7대 목표, 22대 전략</h2>
       </div>
-      <p>서울시립대의 더 큰 도약을 위한 7가지 핵심 실천 약속</p>
     </div>
     <div id="pledges-grid" class="pledges7-grid"></div>
   </section>
@@ -123,7 +119,6 @@
         <span class="eyebrow">04 / CAMPUS</span>
         <h2>캠퍼스 환경개선</h2>
       </div>
-      <p id="campus-intro-text">영상 소개</p>
     </div>
     <div class="campus-layout">
       <div id="campus-video-slot" class="video-placeholder">
@@ -143,7 +138,6 @@
         <span class="eyebrow">05 / PLEDGE BOOK</span>
         <h2>공약집 살펴보기</h2>
       </div>
-      <p>공약집을 페이지별로 살펴보세요.</p>
     </div>
     <div id="pledge-viewer" class="pledge-viewer" role="region" aria-label="공약집 PDF 뷰어">
       <div class="pledge-viewer-main">
@@ -174,7 +168,6 @@
         <span class="eyebrow">06 / DOWNLOADS</span>
         <h2>파일 받기</h2>
       </div>
-      <p>자료 안내 및 다운로드</p>
     </div>
     <div id="download-list" class="download-list"></div>
   </section>
@@ -186,7 +179,6 @@
         <span class="eyebrow">07 / ARCHIVE</span>
         <h2>아카이브</h2>
       </div>
-      <p>과거 주요 언론 인터뷰 및 전문가 기고문·칼럼</p>
     </div>
     <div id="archive-list" class="archive-grid"></div>
     <div class="archive-actions">
@@ -196,15 +188,6 @@
     </div>
   </section>
 
-  <!-- 09. 푸터 -->
-  <footer>
-    <strong>남진</strong>
-    <div>
-      <p>남진 총장예비후보자 선거운동본부</p>
-      <p>02-6490-5519</p>
-    </div>
-    <span>총장선거 홍보 홈페이지</span>
-  </footer>
 </main>
 
 <dialog id="video-dialog" class="video-dialog" aria-labelledby="video-dialog-title">

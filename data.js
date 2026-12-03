@@ -10,6 +10,11 @@ window.SITE_DATA = {
     { id: 'downloads', label: '파일 받기' },
     { id: 'archive', label: '아카이브' }
   ],
+  // SNS 채널 주소가 비어 있으면 해당 링크가 표시되지 않습니다.
+  socialLinks: [
+    { label: 'Instagram', url: 'https://www.instagram.com/uos_jinnam/' },
+    { label: 'YouTube', url: 'https://youtube.com/@uos_jinnam?si=RKxAlBiTMjxdcY1g' }
+  ],
   // 유튜브 주소를 입력하면 영상이 표시됩니다. 대상별 영상은 빈 주소일 때 준비 중으로 표시됩니다.
   heroVideo: {
     src: 'https://youtu.be/XYu0k9SDV7w',
@@ -152,8 +157,8 @@ window.SITE_DATA = {
   // president_assets 폴더에 PDF를 넣고 url에 './president_assets/파일명.pdf'를 지정하면 다운로드 버튼이 활성화됩니다.
   downloads: [
     { id: 'pledge-book', title: '남진 총장 후보자 공약집 (전체본)', format: 'PDF', size: ' ', url: './president_assets/남진_공약집_261130.pdf' },
-    { title: '발전계획서', format: 'PDF', size: '준비 중', url: '' },
-    { id: 'statement', title: '총장선거 입후보 소견서', format: 'PDF', size: '', url: './president_assets/261124_입후보소견서.pdf' }
+    { title: '대학발전계획서', format: 'PDF', size: '', url: './president_assets/남진_대학발전계획서.pdf' },
+    { id: 'statement', title: '총장선거 입후보 소견서', format: 'PDF', size: '', url: './president_assets/남진_입후보소견서.pdf' }
   ],
   archive: [
     { no: 1, date: "2026.11.17", title: "서울 청년타운은 '미래 인재 키우는 인큐베이터'", keywords: "청년, 주택, 청년미래타운, 일자리", media: "세계일보", url: "https://www.segye.com/newsView/20261116514150", category: "기고" },

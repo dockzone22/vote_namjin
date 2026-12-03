@@ -39,13 +39,23 @@ if (data.menu && document.getElementById('menu')) {
   setHTML('menu', menuHtml);
 }
 
+if (Array.isArray(data.socialLinks) && document.getElementById('social-links')) {
+  setHTML('social-links', data.socialLinks.map(item => {
+    if (!item || typeof item.url !== 'string' || !item.url.trim()) return '';
+    let url;
+    try {
+      url = new URL(item.url.trim());
+      if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Unsupported protocol');
+    } catch {
+      console.warn('유효하지 않은 SNS 채널 주소입니다.');
+      return '';
+    }
+    return `<a href="${escapeHTML(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.label)}</a>`;
+  }).join(''));
+}
+
 // 2. 메인 페이지 전용 렌더링
 if (!isStatementPage) {
-  const statementLink = document.getElementById('statement-link');
-  const statement = Array.isArray(data.downloads) && data.downloads.find(item => item.id === 'statement');
-  const statementUrl = safeUrl(statement && statement.url);
-  if (statementLink && statementUrl) statementLink.href = statementUrl;
-
   // (1) 대표 및 대상별 영상
   const youtubeId = value => {
     if (!value) return '';
@@ -350,9 +360,6 @@ if (!isStatementPage) {
   // (5) 캠퍼스 환경개선 영상
   const campusSection = document.getElementById('campus');
   if (data.campusVideo && campusSection && !campusSection.hidden) {
-    if (data.campusVideo.intro && document.getElementById('campus-intro-text')) {
-      document.getElementById('campus-intro-text').textContent = data.campusVideo.intro;
-    }
     if (data.campusVideo.src) {
       const cvUrl = safeUrl(data.campusVideo.src);
       if (cvUrl) {

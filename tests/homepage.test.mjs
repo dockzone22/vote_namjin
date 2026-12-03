@@ -6,6 +6,7 @@ import vm from "node:vm";
 const appSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
 const dataSource = await readFile(new URL("../data.js", import.meta.url), "utf8");
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const statementHtml = await readFile(new URL("../statement.html", import.meta.url), "utf8");
 const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
 
 function render({ hidden = true, statement = false, changeData = () => {} } = {}) {
@@ -36,6 +37,21 @@ function render({ hidden = true, statement = false, changeData = () => {} } = {}
   vm.runInContext(appSource, context);
   return { menu, cards, vision, slot, warnings };
 }
+
+test("section subtitles and footer promotional text are removed without removing content or metadata", () => {
+  for (const page of [html, statementHtml]) {
+    const headings = [...page.matchAll(/<div class="section-heading">([\s\S]*?)<\/div>\s*<\/div>/g)];
+    assert.ok(headings.length > 0);
+    for (const heading of headings) assert.doesNotMatch(heading[0], /<p\b/);
+    assert.match(page, /<meta name="description"/);
+  }
+  assert.doesNotMatch(html, /<footer>|02-6490-5519/);
+  assert.match(statementHtml, /<footer>[\s\S]*?<strong>남진<\/strong>[\s\S]*?<\/footer>/);
+  assert.match(html, /class="sidebar-bottom">겸허히 듣고,<br>함께 바꾸고,<br>더 높이 도약하는 총장/);
+  assert.match(html, /id="pledge-viewer"/);
+  assert.match(html, /id="download-list"/);
+  assert.doesNotMatch(appSource, /campus-intro-text/);
+});
 
 test("president vision places the three items inside the banner without empty descriptions", () => {
   const result = render({ changeData: data => {
@@ -77,13 +93,13 @@ test("president vision displays multiline descriptions as escaped plain text", (
 
 test("home elements keep the requested order and responsive layouts", () => {
   const home = html.match(/<section id="home"[\s\S]*?<\/section>/)[0];
-  const positions = ["hero-copy", "hero-video-slot", "hero-actions", "audience-videos"]
+  const positions = ["hero-copy", "hero-video-slot", "audience-videos"]
     .map(name => home.indexOf(name));
   assert.ok(positions.every((position, index) => position >= 0 && (index === 0 || position > positions[index - 1])));
-  assert.match(home, /href="#pledges">7대 목표, 22대 전략/);
+  assert.doesNotMatch(home, /hero-actions|statement-link|href="#pledges"/);
   assert.match(html, /<section id="pledges"[\s\S]*?<h2>7대 목표, 22대 전략<\/h2>/);
   assert.match(css, /\.hero\s*\{[^}]*display: flex;[^}]*flex-direction: column;/);
-  assert.match(home, /<div class="hero-top">[\s\S]*class="hero-copy"[\s\S]*class="hero-media"[\s\S]*<\/div>\s*<div class="hero-actions">/);
+  assert.match(home, /<div class="hero-top">[\s\S]*class="hero-copy"[\s\S]*class="hero-media"[\s\S]*<\/div>\s*<div id="audience-videos"[^>]*><\/div>\s*<\/section>/);
   assert.match(css, /\.hero-top\s*\{[^}]*grid-template-columns: minmax\(0, 0\.84fr\) minmax\(0, 1fr\);[^}]*gap: 24px;/);
   assert.match(css, /@media \(min-width: 1025px\)[\s\S]*?\.hero-top\s*\{\s*align-items: start;\s*\}/);
   assert.match(css, /@media \(max-width: 640px\)[\s\S]*?\.hero-top\s*\{[^}]*grid-template-columns: minmax\(0, 1fr\);/);
@@ -92,7 +108,7 @@ test("home elements keep the requested order and responsive layouts", () => {
   assert.ok(updatedWidth / previousWidth >= 1.15 && updatedWidth / previousWidth <= 1.20);
   assert.match(css, /\.hero-copy, \.hero-media\s*\{[^}]*width: 100%;[^}]*max-width: 1000px;/);
   assert.match(css, /\.hero-media\s*\{\s*justify-self: end;/);
-  assert.match(css, /\.hero-actions\s*\{[^}]*display: flex;[^}]*gap: 12px;/);
+  assert.doesNotMatch(css, /\.hero-actions\s*\{/);
   assert.match(css, /\.audience-videos\s*\{[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);[^}]*gap: 12px;/);
   assert.match(css, /\.audience-video-thumbnail\s*\{[^}]*aspect-ratio: 16 \/ 9;/);
   assert.match(css, /@media \(max-width: 760px\)\s*\{\s*\.audience-videos\s*\{\s*grid-template-columns: 1fr;/);
