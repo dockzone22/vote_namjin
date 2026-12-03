@@ -57,3 +57,4 @@ GitHub Pages의 **Unpublish site**는 현재 배포를 내리며 저장소와 �
 기존 Worker 코드와 설정은 보관용이며 공식 GitHub Pages 운영에 필요하지 않습니다. Worker의 Git 자동 배포 연결은 Cloudflare 대시보드의 해당 Worker **Settings → Builds**에서 사용자가 직접 해제합니다. 연결 상태와 Redirect Rule은 이 문서에서 검증하지 않았습니다.
 
 `npm run build:review`, `npm run dev:review`, `npm run deploy:review`는 과거 Worker용 명령입니다. 특히 `deploy:review`는 Worker에 실제 배포하므로 일반적인 GitHub Pages 업데이트에 사용하지 마세요. Worker용 준비 스크립트의 개별 파일 제한 25 MiB는 GitHub Pages 게시 제한과 별개이며, Worker 배포 시에는 계속 적용됩니다. GitHub Pages의 제한은 [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)를 확인하세요.
+재게시
