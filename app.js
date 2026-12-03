@@ -152,6 +152,33 @@ if (!isStatementPage) {
     }).join(''));
   }
 
+  if (data.presidentVision && document.getElementById('president-vision')) {
+    const vision = data.presidentVision;
+    const description = (value, className) => typeof value === 'string' && value.trim()
+      ? `<p class="${className}">${escapeHTML(value)}</p>`
+      : '';
+    setHTML('president-vision', `
+      <div class="president-vision-banner">
+        <div class="president-vision-intro">
+          <p class="president-vision-subtitle">${escapeHTML(vision.subtitle)}</p>
+          <h3 class="president-vision-message">${escapeHTML(vision.message)}</h3>
+          ${description(vision.description, 'president-vision-description')}
+        </div>
+        <div class="president-vision-cards">
+          ${(Array.isArray(vision.cards) ? vision.cards : []).map(card => `
+            <article class="president-vision-card">
+              <div class="president-vision-card-heading">
+                <span class="president-vision-number">${escapeHTML(card.number)}</span>
+                <h4>${escapeHTML(card.title)}</h4>
+              </div>
+              ${description(card.description, 'president-vision-card-description')}
+            </article>
+          `).join('')}
+        </div>
+      </div>
+    `);
+  }
+
   // (3) 걸어온 길: 학력, 분야별 경력, 사진
   if (Array.isArray(data.education) && document.getElementById('journey-education-list')) {
     setHTML('journey-education-list', data.education.map(item => `
@@ -232,20 +259,39 @@ if (!isStatementPage) {
     const hasContent = value => typeof value === 'string'
       && value.trim()
       && !/^\[[^\]]+\]$/.test(value.trim());
+    const hasDescription = value => Array.isArray(value) ? value.some(hasContent) : hasContent(value);
+    const separator = (title, description) => hasContent(description) && !/[:：]\s*$/.test(title) ? ':' : '';
     const pledgesGrid = document.getElementById('pledges-grid');
 
     setHTML('pledges-grid', data.pledges7.map(item => {
       const cardId = `pledge-${escapeHTML(item.id)}`;
       const detailItems = Array.isArray(item.details)
-        ? item.details.filter(detail => detail && (hasContent(detail.title) || hasContent(detail.description)))
+        ? item.details.filter(detail => detail && (hasContent(detail.title) || hasDescription(detail.description)
+          || (Array.isArray(detail.items) && detail.items.some(entry => entry && (hasContent(entry.title) || hasContent(entry.description))))))
         : [];
       const detailsHtml = detailItems.length
-        ? detailItems.map(detail => `
+        ? detailItems.map(detail => {
+          const entries = Array.isArray(detail.items)
+            ? detail.items.filter(entry => entry && (hasContent(entry.title) || hasContent(entry.description)))
+            : [];
+          const descriptions = Array.isArray(detail.description) ? detail.description.filter(hasContent) : null;
+          return `
             <article class="pledge-detail-item">
               ${hasContent(detail.title) ? `<h4>${escapeHTML(detail.title)}</h4>` : ''}
-              ${hasContent(detail.description) ? `<p>${escapeHTML(detail.description)}</p>` : ''}
+              <div class="pledge-detail-content">
+                ${descriptions && descriptions.length
+                  ? `<ul class="pledge-description-list">${descriptions.map(text => `<li>${escapeHTML(text)}</li>`).join('')}</ul>`
+                  : hasContent(detail.description) ? `<p>${escapeHTML(detail.description)}</p>` : ''}
+                ${entries.length ? `<ul class="pledge-action-list">${entries.map(entry => `
+                  <li>
+                    ${hasContent(entry.title) ? `<strong>${escapeHTML(entry.title)}${separator(entry.title, entry.description)}</strong>` : ''}
+                    ${hasContent(entry.description) ? `<span>${escapeHTML(entry.description)}</span>` : ''}
+                  </li>
+                `).join('')}</ul>` : ''}
+              </div>
             </article>
-          `).join('')
+          `;
+        }).join('')
         : '<p class="pledge-pending">세부 공약 준비 중</p>';
 
       return `
@@ -263,7 +309,10 @@ if (!isStatementPage) {
           </h3>
           <div class="pledge-details" id="${cardId}-details"
             aria-labelledby="${cardId}-trigger" aria-hidden="true" inert>
-            <div class="pledge-details-inner">${detailsHtml}</div>
+            <div class="pledge-details-inner">
+              ${hasContent(item.intro) ? `<p class="pledge-intro">${escapeHTML(item.intro)}</p>` : ''}
+              <div class="pledge-strategies">${detailsHtml}</div>
+            </div>
           </div>
         </article>
       `;
@@ -274,25 +323,13 @@ if (!isStatementPage) {
         const card = trigger.closest('.pledge-card7');
         const panel = document.getElementById(trigger.getAttribute('aria-controls'));
         const wasExpanded = trigger.getAttribute('aria-expanded') === 'true';
-        const currentlyExpanded = pledgesGrid.querySelector('.pledge-trigger[aria-expanded="true"]');
-
-        if (currentlyExpanded) {
-          const currentCard = currentlyExpanded.closest('.pledge-card7');
-          const currentPanel = document.getElementById(currentlyExpanded.getAttribute('aria-controls'));
-          currentlyExpanded.setAttribute('aria-expanded', 'false');
-          currentlyExpanded.querySelector('.pledge-toggle').textContent = '＋';
-          currentCard.classList.remove('is-open');
-          currentPanel.setAttribute('aria-hidden', 'true');
-          currentPanel.inert = true;
-        }
+        trigger.setAttribute('aria-expanded', String(!wasExpanded));
+        trigger.querySelector('.pledge-toggle').textContent = wasExpanded ? '＋' : '−';
+        card.classList.toggle('is-open', !wasExpanded);
+        panel.setAttribute('aria-hidden', String(wasExpanded));
+        panel.inert = wasExpanded;
 
         if (!wasExpanded) {
-          trigger.setAttribute('aria-expanded', 'true');
-          trigger.querySelector('.pledge-toggle').textContent = '−';
-          card.classList.add('is-open');
-          panel.setAttribute('aria-hidden', 'false');
-          panel.inert = false;
-
           window.setTimeout(() => {
             if (trigger.getAttribute('aria-expanded') !== 'true') return;
             const rect = trigger.getBoundingClientRect();

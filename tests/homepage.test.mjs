@@ -11,9 +11,10 @@ const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
 function render({ hidden = true, statement = false, changeData = () => {} } = {}) {
   const menu = { innerHTML: "" };
   const cards = { innerHTML: "" };
+  const vision = { innerHTML: "" };
   const campus = { hidden };
   const slot = { replaceWith(video) { this.video = video; } };
-  const elements = { menu, "why-branches": cards, campus, "campus-video-slot": slot };
+  const elements = { menu, "why-branches": cards, "president-vision": vision, campus, "campus-video-slot": slot };
   const warnings = [];
   const context = vm.createContext({
     window: {},
@@ -33,8 +34,46 @@ function render({ hidden = true, statement = false, changeData = () => {} } = {}
   vm.runInContext(dataSource, context);
   changeData(context.window.SITE_DATA);
   vm.runInContext(appSource, context);
-  return { menu, cards, slot, warnings };
+  return { menu, cards, vision, slot, warnings };
 }
+
+test("president vision places the three items inside the banner without empty descriptions", () => {
+  const result = render({ changeData: data => {
+    data.presidentVision.description = "";
+    data.presidentVision.cards.forEach(card => { card.description = ""; });
+  } });
+  assert.match(html, /<section id="why"[\s\S]*?id="why-branches"[\s\S]*?id="president-vision"[\s\S]*?<\/section>\s*<!-- 03\./);
+  assert.doesNotMatch(result.menu.innerHTML, /president-vision/);
+  assert.match(result.vision.innerHTML, /남진이 그리는 총장상/);
+  assert.match(result.vision.innerHTML, /겸허히 듣고,\n함께 바꾸고,\n더 높이 도약하는 총장/);
+  assert.deepEqual([...result.vision.innerHTML.matchAll(/president-vision-number">([^<]+)<\/span>\s*<h4>([^<]+)<\/h4>/g)]
+    .map(match => [match[1], match[2]]), [
+    ["01", "혁신과 도약"], ["02", "실천과 성과"], ["03", "공감과 동행"]
+  ]);
+  assert.doesNotMatch(result.vision.innerHTML, /class="president-vision-(?:card-)?description"/);
+  assert.match(result.vision.innerHTML, /class="president-vision-banner"[\s\S]*class="president-vision-intro"[\s\S]*class="president-vision-cards"[\s\S]*class="president-vision-card"[\s\S]*<\/article>\s*<\/div>\s*<\/div>\s*$/);
+  assert.match(css, /\.president-vision-banner\s*\{[^}]*grid-template-columns: minmax\(0, 0\.45fr\) minmax\(0, 0\.55fr\)/);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.president-vision-banner\s*\{\s*grid-template-columns: minmax\(0, 1fr\)/);
+});
+
+test("president vision displays multiline descriptions as escaped plain text", () => {
+  const result = render({ changeData: data => {
+    data.presidentVision.subtitle = "<보조>";
+    data.presidentVision.message = "첫 줄\n둘째 줄 & 끝";
+    data.presidentVision.description = "배너 <태그>\n둘째 줄";
+    data.presidentVision.cards[0].title = "<제목>";
+    data.presidentVision.cards[0].description = "첫 문장 & 내용\n두 번째 문장";
+    data.presidentVision.cards[1].description = "  \n ";
+  } });
+  assert.match(result.vision.innerHTML, /&lt;보조&gt;/);
+  assert.match(result.vision.innerHTML, /첫 줄\n둘째 줄 &amp; 끝/);
+  assert.match(result.vision.innerHTML, /배너 &lt;태그&gt;\n둘째 줄/);
+  assert.match(result.vision.innerHTML, /<h4>&lt;제목&gt;<\/h4>/);
+  assert.match(result.vision.innerHTML, /첫 문장 &amp; 내용\n두 번째 문장/);
+  assert.equal((result.vision.innerHTML.match(/class="president-vision-card-description"/g) || []).length, 1);
+  assert.match(css, /\.president-vision-card-description\s*\{[^}]*white-space: pre-line;/);
+  assert.match(css, /\.president-vision-message\s*\{[^}]*white-space: pre-line;/);
+});
 
 test("home elements keep the requested order and responsive layouts", () => {
   const home = html.match(/<section id="home"[\s\S]*?<\/section>/)[0];

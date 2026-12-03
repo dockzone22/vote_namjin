@@ -12,24 +12,36 @@ window.SITE_DATA = {
   ],
   // 유튜브 주소를 입력하면 영상이 표시됩니다. 대상별 영상은 빈 주소일 때 준비 중으로 표시됩니다.
   heroVideo: {
-    src: 'https://youtu.be/jgwUU38TEPQ',
+    src: 'https://youtu.be/XYu0k9SDV7w',
     title: '남진 총장 후보 대표 영상'
   },
   audienceVideos: [
-    { title: '교수님들께', url: 'https://youtu.be/jgwUU38TEPQ' },
-    { title: '직원분들께', url: '' },
-    { title: '학생분들께', url: '' }
+    { title: '교수님들께', url: 'https://youtu.be/nrdJf9StoVU' },
+    { title: '직원분들께', url: 'https://youtu.be/3j7xhVo9c2o' },
+    { title: '학생분들께', url: 'https://youtu.be/hLihAFl-u6k' }
   ],
   // 왜 남진인가? 사진은 각 항목의 photo.src와 photo.alt에 입력합니다.
   why: [
     { id: 'uos', title: '대학을 깊이 이해하는 경험', description: '약 24년간 교육과 연구, 대학 행정의 현장에서 서울시립대학교와 함께해 왔습니다. 기획처장과 연구·산학협력 보직을 맡고 대형 교육·연구사업을 이끌며 대학의 미래를 준비했습니다. 현장에서 쌓은 이해와 실행력으로 우리 대학에 필요한 변화를 만들어 내겠습니다.', photo: { src: './president_assets/교수님_악수사진.jpg', alt: '도시공간정책 국제컨퍼런스에서 악수하시는 남진 교수님' } },
     { id: 'public', title: '대학의 가능성을 넓히는 연결', description: '서울시의 비전과 실천전략을 함께 만들며 중앙정부·지자체·공공기관·민간기업과 긴밀한 협력관계를 쌓아 왔습니다. 언제든 마주 앉아 대학의 과제를 논의할 수 있는 협력 기반을 우리 대학의 성장으로 연결하겠습니다. 필요한 재원과 공간 확보에 총장이 앞장서고, 그 성과는 구성원 모두에게 돌아가도록 하겠습니다.', photo: { src: './president_assets/교수님_서울시.jpg', alt: 'G3서울플랜 시민보고회 단체사진' } }
   ],
+  // 총장상 배너와 카드 문구. 설명은 빈 문자열로 두면 표시되지 않으며 \n으로 줄을 바꿀 수 있습니다.
+  presidentVision: {
+    subtitle: '남진이 그리는 총장상',
+    message: '겸허히 듣고,\n함께 바꾸고,\n더 높이 도약하는 총장',
+    description: '',
+    cards: [
+      { number: '01', title: '혁신과 도약', description: '시대(時代)를 앞서고, 시대(市大)의 새로운 미래를 여는 총장' },
+      { number: '02', title: '실천과 성과', description: '풍부한 경험과 서울시와의 네트워크를 바탕으로, 실천하고 책임지는 총장' },
+      { number: '03', title: '공감과 동행', description: '모든 구성원의 목소리에 귀 기울이고, 서로 존중하며 함께 나아가는 총장' }
+    ]
+  },
   // 학력
   education: [
-    { degree: '학사', school: '서울시립대학교', major: '도시공학과(공학사)' },
+    { degree: '박사', school: '일본 요코하마국립대학교', major: '도시계획학(공학박사)' },
     { degree: '석사', school: '서울시립대학교', major: '도시공학과(공학석사)' },
-    { degree: '박사', school: '일본 요코하마국립대학교', major: '도시계획학(공학박사)' }
+    { degree: '학사', school: '서울시립대학교', major: '도시공학과(공학사)' }   
+    
   ],
   // 분야별 경력: 대표 경력으로 강조할 항목에 featured: true를 추가하세요.
   journey: [
@@ -89,15 +101,44 @@ window.SITE_DATA = {
     src: './president_assets/교수님니트_가장긴거.jpg',
     alt: '남진 교수 사진'
   },
-  // 세부 공약은 확정되면 details 배열에 { title, description } 항목으로 추가합니다.
+  // 전략별 실행항목은 details의 description 문자열 배열에 순서대로 입력합니다.
   pledges7: [
-    { id: 'education', no: '01', field: '교육', title: '가르침이 존중받고 세계와 미래로 열리는 교육', details: [] },
-    { id: 'research', no: '02', field: '연구', title: '꿈을 실현하는 연구, 세계와 경쟁하는 연구', details: [] },
-    { id: 'student-growth', no: '03', field: '학생성장', title: '더 넓은 경험, 더 든든한 지원, 더 큰 학생성장', details: [] },
-    { id: 'future-campus', no: '04', field: '미래캠퍼스', title: '100년 캠퍼스, 다음 100년을 꿈꾸는 미래캠퍼스', featured: true, details: [] },
-    { id: 'industry-collaboration', no: '05', field: '산학협력', title: '다 함께 성장하는 산학협력', details: [] },
-    { id: 'workplace', no: '06', field: '일터', title: '헌신이 예우로 돌아오는 일터', details: [] },
-    { id: 'funding', no: '07', field: '재원', title: '안정적인 재정과 압도적 재원 확보', details: [] }
+    { id: 'education', no: '01', field: '교육', title: '가르침이 존중받고 세계와 미래로 열리는 교육', details: [
+      { title: '가르침이 존중받고 배움으로 성장하는 대학', description: ['연 12시간 책임시수', '유연한 학사제도 운영', '학교 밖 마이크로 캠퍼스'] },
+      { title: '서울 글로벌 인재양성 플랫폼 구축', description: ['서울 인재사관학교', '학부생 계약학과 신설'] },
+      { title: '세계와 미래로 열린 AI 공립대학', description: ['전공 도메인*AI', '글로벌 평생교육'] }
+    ] },
+    { id: 'research', no: '02', field: '연구', title: '꿈을 실현하는 연구, 세계와 경쟁하는 연구', details: [
+      { title: '연구 지원 확대와 공립대학 특화 연구 강화', description: ['교내연구비 매년 지급', '강의부담 경감확대', '신임교원 브릿지 펀딩'] },
+      { title: '연구 공간 및 인프라 확충', description: ['학과별 공간 재배치', '권역별 캠퍼스', '데이터센터 2.0 & 공용공간', '첨단 공공기기'] },
+      { title: '대학원생·연구인력 지원 확대', description: ['5단계 BK21 책임 수주', '박사과정·Post-Doc 인건비', '박사과정 전액 장학금', '\'시박\' 프로젝트'] },
+      { title: '미래로·세계로 뻗어가는 연구', description: ['세계 석학·외국인 교수 유치', '국제공동연구 활성화', '해외 우수대학원생 유치', '세계 대학 순위 향상']}
+    ] },
+    { id: 'student-growth', no: '03', field: '학생성장', title: '더 넓은 경험, 더 든든한 지원, 더 큰 학생성장', details: [
+      { title: '실전형 취·창업 지원체계 강화', description: ['취업률의 획기적 상승', '고시반·학생성장지원본부'] },
+      { title: '서울시청 인턴제와 글로벌·비교과 경험 확대', description: ['현장실습·해외탐방', '국내탐방·리더십 강연'] },
+      { title: '학생복지 확대와 학생자치 활성화', description: ['기숙사 확대·셔틀버스', '생활비성 장학금'] }
+    ] },
+    { id: 'future-campus', no: '04', field: '미래캠퍼스', title: '100년 캠퍼스, 다음 100년을 꿈꾸는 미래캠퍼스', featured: false, details: [
+      { title: '다시 짓는 백년 캠퍼스', description: ['100년 캠퍼스 마스터플랜', '지식·공간 클러스터링', '미래공간 확충', '아름답고 건강한 캠퍼스'] },
+      { title: '학교 가는 길도 캠퍼스', description: ['기다리지 않는 등굣길', '쾌적하고 안전한 통학길'] },
+      { title: '학교 밖 마이크로 캠퍼스 확대', description: ['사는 곳 가까이, 권역별 캠퍼스', '학교 옆 공유 캠퍼스', 'UOS 센트럴 허브 캠퍼스'] }
+    ] },
+    { id: 'industry-collaboration', no: '05', field: '산학협력', title: '다 함께 성장하는 산학협력', details: [
+      { title: '서울시·기업·서울시립대 연계 산학협력체계 구축', description: ['민간·공공 산학협력 체계 구축', '특허 및 기술사업화 지원', '다분야 융복합 산학협력'] },
+      { title: '이용자 중심의 산학협력 지원 체계 혁신', description: ['맞춤형 산학협력 원스톱 지원', '첨단장비 운영 및 지원 개선', '민간·공기업 협력 기반 확대', '산학협력 성과의 선순환'] },
+      { title: '교수와 학생이 함께 성장하는 미래형 산학협력', description: ['교원의 안정적인 산학협력', '대학(원)생 성장 및 창업 지원', 'AI와 함께하는 산학협력'] } 
+    ] },
+    { id: 'workplace', no: '06', field: '일터', title: '헌신이 예우로 돌아오는 일터', details: [
+      { title: '교직원에 대한 예우와 처우 개선', description: ['실질적 임금 및 처우 개선', '신임 교직원 정착 및 생활지원', '장기근속 및 정년 교직원 예우'] },
+      { title: '교직원 복지 프로그램 확대', description: ['건강관리 지원 강화', '여가·문화·체육활동 지원 확대', '자기개발과 평생학습 지원'] },
+      { title: '건강·휴식·교류가 함께하는 행복한 캠퍼스', description: ['헬스케어 컴플렉스 건립', '휴식과 재충전을 위한 캠퍼스', '교수·동문회관 건립'] }
+    ] },
+    { id: 'funding', no: '07', field: '재원', title: '안정적인 재정과 압도적 재원 확보', details: [
+      { title: '서울시 재정지원의 제도화와 재원 확충', description: ['서울시 지원의 제도화', '서울시 협력 사업의 대폭 확대'] },
+      { title: '자체 재원 확대 및 정부 재정 유치', description: ['창업으로 여는 새로운 재원', '산학협력 기반의 수입 확대', '중앙정부 재정의 적극적 수주'] },
+      { title: '발전기금 확충과 운용체계 혁신', description: ['발전기금 모금 전담기구 신설', '기부를 이끌어내는 설계', '기금 운용의 전문화와 투명성'] }
+    ] }
   ],
   // 캠퍼스 환경개선 영상
   campusVideo: {

@@ -449,6 +449,60 @@ main { margin-left: var(--sidebar); }
   object-fit: cover;
 }
 
+.president-vision {
+  max-width: 1100px;
+  margin: 56px auto 0;
+}
+.president-vision-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.45fr) minmax(0, 0.55fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 64px);
+  padding: clamp(36px, 6vw, 72px);
+  border-radius: 8px;
+  background: linear-gradient(120deg, var(--navy), var(--blue));
+  color: #fff;
+}
+.president-vision-subtitle {
+  margin-bottom: 16px;
+  color: #c9def6;
+  font-size: 17px;
+  font-weight: 700;
+}
+.president-vision-message {
+  color: #fff;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.35;
+  white-space: pre-line;
+}
+.president-vision-description,
+.president-vision-card-description {
+  font-size: 18px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+.president-vision-description { margin-top: 16px; }
+.president-vision-card {
+  min-width: 0;
+}
+.president-vision-card + .president-vision-card {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+.president-vision-card-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.president-vision-number {
+  color: #b6dcff;
+  font-size: 17px;
+  font-weight: 800;
+}
+.president-vision-card h4 { color: #fff; font-size: 26px; line-height: 1.35; font-weight: 800; }
+.president-vision-card-description { margin-top: 10px; color: #f0f6ff; }
+
 /* -----------------------------------------
    03. 걸어온 길 (학력, 경력 탭, 사진)
 ----------------------------------------- */
@@ -609,6 +663,7 @@ main { margin-left: var(--sidebar); }
 
 @media (max-width: 760px) {
   .tree-branches { grid-template-columns: minmax(0, 1fr); }
+  .president-vision-banner { grid-template-columns: minmax(0, 1fr); padding: 32px 24px; }
   .journey-layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -730,30 +785,70 @@ main { margin-left: var(--sidebar); }
   min-height: 0;
   overflow: hidden;
   padding: 0 24px;
-  background: var(--pale);
-  border-top: 1px solid var(--line);
+  background: #fff;
   color: var(--ink);
   transition: padding 220ms ease;
 }
 .pledge-card7.is-open .pledge-details-inner { padding: 20px 24px; }
+.pledge-intro {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+.pledge-strategies {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  container-type: inline-size;
+}
 .pledge-pending,
-.pledge-detail-item p {
+.pledge-detail-item p,
+.pledge-description-list,
+.pledge-action-list {
   margin: 0;
   color: var(--ink);
   font-size: 18px;
   line-height: 1.7;
 }
+.pledge-detail-item p,
+.pledge-description-list li,
+.pledge-action-list strong,
+.pledge-action-list span {
+  white-space: pre-line;
+}
+.pledge-detail-item {
+  display: grid;
+  grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
+  column-gap: 20px;
+  align-items: start;
+  text-align: left;
+}
+.pledge-detail-content { grid-column: 2; min-width: 0; text-align: right; }
 .pledge-detail-item + .pledge-detail-item {
-  margin-top: 20px;
-  padding-top: 20px;
+  margin-top: 28px;
+  padding-top: 28px;
   border-top: 1px solid var(--line);
 }
 .pledge-detail-item h4 {
-  margin: 0 0 6px;
-  color: var(--navy);
-  font-size: 17px;
-  font-weight: 750;
-  line-height: 1.45;
+  margin: 0;
+  color: var(--blue);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.7;
+}
+.pledge-description-list { padding: 0; list-style: none; }
+.pledge-description-list li + li { margin-top: 6px; }
+.pledge-action-list {
+  padding-left: 1.2em;
+}
+.pledge-detail-content > :first-child + .pledge-action-list { margin-top: 12px; }
+.pledge-action-list li + li { margin-top: 12px; }
+.pledge-action-list strong { font-weight: 700; }
+
+@container (max-width: 430px) {
+  .pledge-detail-item { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .pledge-detail-content { grid-column: 1; text-align: left; }
 }
 
 @media (max-width: 760px) {
@@ -766,6 +861,11 @@ main { margin-left: var(--sidebar); }
     grid-template-columns: 30px minmax(0, 1fr) 44px;
     gap: 12px;
     padding: 16px 12px;
+  }
+
+  @media (max-width: 480px) {
+    .pledge-detail-item { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+    .pledge-detail-content { grid-column: 1; text-align: left; }
   }
   .pledge-num { font-size: 20px; }
   .pledge-title { font-size: 17px; }
