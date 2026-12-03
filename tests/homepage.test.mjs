@@ -96,6 +96,7 @@ test("home elements keep the requested order and responsive layouts", () => {
   const positions = ["hero-copy", "hero-video-slot", "audience-videos"]
     .map(name => home.indexOf(name));
   assert.ok(positions.every((position, index) => position >= 0 && (index === 0 || position > positions[index - 1])));
+  assert.match(home, /<p class="hero-subhead">압도적 실행력으로 실천하는 Global 시대\(市大\)<\/p>/);
   assert.doesNotMatch(home, /hero-actions|statement-link|href="#pledges"/);
   assert.match(html, /<section id="pledges"[\s\S]*?<h2>7대 목표, 22대 전략<\/h2>/);
   assert.match(css, /\.hero\s*\{[^}]*display: flex;[^}]*flex-direction: column;/);
@@ -116,6 +117,21 @@ test("home elements keep the requested order and responsive layouts", () => {
   assert.match(css, /\.tree-branches\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(max-width: 760px\)\s*\{\s*\.tree-branches\s*\{\s*grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(css, /\.branch-photo\s*\{[^}]*aspect-ratio: 16 \/ 9;/);
+});
+
+test("section boundary padding is halved across desktop, tablet and mobile", () => {
+  assert.match(css, /\.section\s*\{\s*padding: 48px clamp\(28px, 5vw, 80px\);\s*scroll-margin-top: 24px;/);
+  assert.match(css, /\.hero\s*\{[^}]*gap: 24px;\s*padding: 80px clamp\(28px, 5vw, 80px\) 40px;/);
+  assert.match(css, /@media \(max-width: 1024px\)[\s\S]*?\.hero\s*\{\s*min-height: 0;\s*padding: 56px 24px 28px;/);
+  assert.match(css, /@media \(max-width: 640px\)[\s\S]*?\.section\s*\{\s*padding: 32px 20px;/);
+  assert.match(css, /@media \(max-width: 640px\)[\s\S]*?\.hero\s*\{\s*padding: 40px 20px 30px;\s*gap: 20px;/);
+  assert.match(css, /html\s*\{[^}]*scroll-padding-top: 30px;/);
+  assert.match(css, /@media \(max-width: 1024px\)\s*\{\s*html\s*\{\s*scroll-padding-top: 90px;/);
+  assert.equal(40 + 48, (80 + 96) / 2);
+  assert.equal(28 + 48, (56 + 96) / 2);
+  assert.equal(30 + 32, (60 + 64) / 2);
+  assert.equal(48 + 48, (96 + 96) / 2);
+  assert.equal(32 + 32, (64 + 64) / 2);
 });
 
 test("audience video titles use readable desktop and mobile sizing", () => {

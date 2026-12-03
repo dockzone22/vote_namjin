@@ -6,8 +6,8 @@ window.SITE_DATA = {
     { id: 'journey', label: '걸어온 길' },
     { id: 'pledges', label: '7대 목표, 22대 전략' },
     { id: 'campus', label: '캠퍼스 환경개선', hidden: true },
-    { id: 'cardnews', label: '공약집 살펴보기' },
     { id: 'downloads', label: '파일 받기' },
+    { id: 'cardnews', label: '공약집 살펴보기' },
     { id: 'archive', label: '아카이브' }
   ],
   // SNS 채널 주소가 비어 있으면 해당 링크가 표시되지 않습니다.
@@ -157,7 +157,6 @@ window.SITE_DATA = {
   // president_assets 폴더에 PDF를 넣고 url에 './president_assets/파일명.pdf'를 지정하면 다운로드 버튼이 활성화됩니다.
   downloads: [
     { id: 'pledge-book', title: '남진 총장 후보자 공약집 (전체본)', format: 'PDF', size: ' ', url: './president_assets/남진_공약집_261130.pdf' },
-    { title: '대학발전계획서', format: 'PDF', size: '', url: './president_assets/남진_대학발전계획서.pdf' },
     { id: 'statement', title: '총장선거 입후보 소견서', format: 'PDF', size: '', url: './president_assets/남진_입후보소견서.pdf' }
   ],
   archive: [

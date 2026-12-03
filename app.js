@@ -524,7 +524,7 @@ setDrawer(false, false);
 // 4. 스크롤 감지 (ScrollSpy) & 맨 위로 가기 버튼
 if (!isStatementPage && drawer) {
   const links = [...drawer.querySelectorAll('nav a[href^="#"]')];
-  const sectionIds = ['home', 'why', 'journey', 'pledges', 'campus', 'cardnews', 'downloads', 'archive'];
+  const sectionIds = ['home', 'why', 'journey', 'pledges', 'campus', 'downloads', 'cardnews', 'archive'];
   const sections = sectionIds.map(id => document.getElementById(id)).filter(section => section && !section.hidden);
   let scheduled = false;
 
