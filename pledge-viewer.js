@@ -155,7 +155,7 @@ export function initPledgeViewer(root, downloads, environment = window,
       }).promise;
       const firstPage = await pdf.getPage(1);
       const firstSize = firstPage.getViewport({ scale: 1 });
-      portrait = firstSize.width < firstSize.height;
+      portrait = matches[0].singlePage !== true && firstSize.width < firstSize.height;
       render(true);
     } catch (error) {
       failed = true;

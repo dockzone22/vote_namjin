@@ -29,7 +29,7 @@
 - **걸어온 길**: `data.js`의 `education` 배열에서 학력, `journey` 배열의 분야별 `items`에서 경력 (`period`, `title`), `journeyPhoto`에서 사진 경로와 대체텍스트 수정. 대표 경력은 해당 항목에 `featured: true`를 추가하여 지정하며, 생략하면 일반 경력으로 표시됨
 - **7대 목표, 22대 전략**: `data.js`의 `pledges7`에서 목표별 선택적 `intro`와 `details` 배열을 관리. 각 전략의 `description`은 실행항목별 문자열 배열로 입력하며 기존 문자열도 그대로 표시. 선택적인 `items`는 `{ title, description }` 배열이며, 미입력 항목은 준비 중으로 표시
 - **캠퍼스 환경개선 영상**: `data.js`의 `campusVideo.src` 수정. 다시 표시하려면 `index.html`의 `campus` 섹션에서 `hidden`을 제거하고 `data.js` 메뉴의 `campus` 항목에서 `hidden: true`를 제거. 기존 `intro` 데이터는 보존하지만 화면에 표시하지 않음
-- **공약집 뷰어**: `downloads`에서 `id: 'pledge-book'`인 항목의 URL을 다운로드와 공유. PDF 첫 페이지가 가로형이면 펼침면으로 보고 한 페이지씩, 세로형이면 넓은 화면에서 표지 다음부터 두 페이지씩 표시. 기존 `cardNews` 데이터는 보존되지만 뷰어에 표시되지 않음
+- **공약집 뷰어**: `downloads`에서 `id: 'pledge-book'`인 항목의 URL을 다운로드와 공유. 현재 PDF는 낱장과 펼침면이 섞여 있어 `singlePage: true`로 한 페이지씩 표시. 낱장만 있는 PDF로 교체할 때 이 설정을 제거하면 넓은 화면에서 표지 다음부터 두 페이지씩 표시. 기존 `cardNews` 데이터는 보존되지만 뷰어에 표시되지 않음
 - **소견서 본문**: `statement.html`의 `#statement-content` 영역 활성화 및 내용/PDF 등록
 - **다운로드 파일**: `president_assets` 폴더에 PDF를 넣고 `downloads` 항목의 `url`에 './president_assets/파일명.pdf' 입력. GitHub Pages에서 제공하려면 PDF와 `vendor/pdfjs/`를 포함한 뷰어 파일도 저장소에 포함해야 함. PDF.js는 모바일과 PC에서 동일한 조작을 제공하기 위해 사용하며, 5.4.624는 프로젝트의 Node 버전 조건과 호환되는 배포판임
 

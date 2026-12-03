@@ -6,7 +6,7 @@ import { initPledgeViewer, visiblePages } from '../pledge-viewer.js';
 
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
-function fixture({ portrait = false, delayed = false, failLoad = false, failRender = false } = {}) {
+function fixture({ portrait = false, delayed = false, failLoad = false, failRender = false, singlePage = false } = {}) {
   const pending = [];
   const listeners = new Map();
   function element() {
@@ -65,7 +65,7 @@ function fixture({ portrait = false, delayed = false, failLoad = false, failRend
     loads++;
     return { promise: failLoad ? Promise.reject(new Error('load failed')) : Promise.resolve(pdf) };
   } };
-  initPledgeViewer(root, [{ id: 'pledge-book', url: './book.pdf' }], environment, async () => library);
+  initPledgeViewer(root, [{ id: 'pledge-book', url: './book.pdf', singlePage }], environment, async () => library);
   return {
     elements, pending, library,
     get loads() { return loads; },
@@ -141,6 +141,18 @@ test('landscape pages remain single and an old render cannot replace the newest 
   assert.equal(f.elements.pages.children[0]['aria-label'], '공약집 3페이지');
 });
 
+test('mixed documents configured for single pages do not group portrait pages', async () => {
+  const f = fixture({ portrait: true, singlePage: true });
+  f.enter();
+  await settle();
+  f.click('next');
+  await settle();
+  assert.equal(f.elements.count.textContent, '2 / 5');
+  f.click('next');
+  await settle();
+  assert.equal(f.elements.count.textContent, '3 / 5');
+});
+
 test('loading and rendering errors expose the PDF link and disable controls', async () => {
   const originalError = console.error;
   const errors = [];
@@ -164,9 +176,9 @@ test('loading and rendering errors expose the PDF link and disable controls', as
 
 test('actual PDF and matching static renderer files load over local HTTP', async t => {
   const dataSource = await readFile(new URL('../data.js', import.meta.url), 'utf8');
-  assert.match(dataSource, /id: 'pledge-book'.*url: '\.\/president_assets\/남진_공약집_261130\.pdf'/);
+  assert.match(dataSource, /id: 'pledge-book'.*url: '\.\/president_assets\/선거공보_공약집_온라인_남진\.pdf', singlePage: true/);
   const files = {
-    '/book.pdf': new URL('../president_assets/남진_공약집_261130.pdf', import.meta.url),
+    '/book.pdf': new URL('../president_assets/선거공보_공약집_온라인_남진.pdf', import.meta.url),
     '/vendor/pdfjs/pdf.min.mjs': new URL('../vendor/pdfjs/pdf.min.mjs', import.meta.url),
     '/vendor/pdfjs/pdf.worker.min.mjs': new URL('../vendor/pdfjs/pdf.worker.min.mjs', import.meta.url)
   };
@@ -189,11 +201,11 @@ test('actual PDF and matching static renderer files load over local HTTP', async
       const pdfjs = await import('../vendor/pdfjs/pdf.min.mjs');
       pdfjs.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdfjs/pdf.worker.min.mjs', import.meta.url).href;
       const pdf = await pdfjs.getDocument({ data: bytes }).promise;
-      assert.equal(pdf.numPages, 23);
-      for (let i = 1; i <= pdf.numPages; i++) {
+      assert.equal(pdf.numPages, 43);
+      for (const i of [1, 2]) {
         const page = await pdf.getPage(i);
         const size = page.getViewport({ scale: 1 });
-        assert.ok(size.width > size.height, `page ${i} is a landscape spread`);
+        assert.equal(size.width > size.height, i === 2);
       }
       await pdf.destroy();
     }
