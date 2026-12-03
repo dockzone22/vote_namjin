@@ -22,8 +22,8 @@ window.SITE_DATA = {
   },
   audienceVideos: [
     { title: '교수님들께', url: 'https://youtu.be/nrdJf9StoVU' },
-    { title: '직원분들께', url: 'https://youtu.be/3j7xhVo9c2o' },
-    { title: '학생분들께', url: 'https://youtu.be/hLihAFl-u6k' }
+    { title: '직원·조교 선생님들께', url: 'https://youtu.be/3j7xhVo9c2o' },
+    { title: '학생 여러분들에게', url: 'https://youtu.be/hLihAFl-u6k' }
   ],
   // 왜 남진인가? 사진은 각 항목의 photo.src와 photo.alt에 입력합니다.
   why: [
