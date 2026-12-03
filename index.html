@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./styles.css">
 <script src="./data.js" defer></script>
 <script src="./app.js" defer></script>
+<script type="module" src="./pledge-viewer.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -34,33 +35,35 @@
 </aside>
 
 <main id="main" tabindex="-1">
-  <!-- 01. 홈: 슬로건, 버튼, 대표 영상 -->
+  <!-- 01. 홈: 슬로건, 대표 영상, 버튼, 대상별 영상 -->
   <section id="home" class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <h1 id="hero-title" class="hero-title">
-        <span class="hero-title-main">GLOBAL 서울을 이끌어가는</span>
-        <span class="hero-title-sub"><span class="hero-highlight">세계의 대학</span></span>
-      </h1>
-      <p class="hero-subhead">압도적 실행력으로 실천하는 Global 대학의 완성</p>
-      <div class="hero-divider" aria-hidden="true"></div>
-      <div class="hero-desc">
-        <p>겸허히 듣고,<br>함께 바꾸고,<br>더 높이 도약하는 총장</p>
-      </div>
-      <div class="hero-actions">
-        <a class="button primary" href="#pledges">7대 대표공약 <span>↓</span></a>
-        <a id="statement-link" class="button secondary" href="./statement.html" target="_blank" rel="noopener noreferrer">소견서 <span>→</span></a>
-      </div>
-    </div>
-    <div class="hero-media">
-      <div id="hero-video-slot" class="video-placeholder">
-        <div class="video-placeholder-inner">
-          <span class="play-icon" aria-hidden="true">▷</span>
-          <strong>대표 영상 준비 중</strong>
-          <small>영상이 등록되면 이곳에서 볼 수 있습니다.</small>
+    <div class="hero-top">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="hero-title">
+          <span class="hero-title-main">GLOBAL 서울을 이끌어가는</span>
+          <span class="hero-title-sub"><span class="hero-highlight">세계의 대학</span></span>
+        </h1>
+        <p class="hero-subhead">압도적 실행력으로 실천하는 Global 대학의 완성</p>
+        <div class="hero-divider" aria-hidden="true"></div>
+        <div class="hero-desc">
+          <p>겸허히 듣고,<br>함께 바꾸고,<br>더 높이 도약하는 총장</p>
         </div>
       </div>
-      <div id="audience-videos" class="audience-videos" aria-label="대상별 영상"></div>
+      <div class="hero-media">
+        <div id="hero-video-slot" class="video-placeholder">
+          <div class="video-placeholder-inner">
+            <span class="play-icon" aria-hidden="true">▷</span>
+            <strong>대표 영상 준비 중</strong>
+            <small>영상이 등록되면 이곳에서 볼 수 있습니다.</small>
+          </div>
+        </div>
+      </div>
     </div>
+    <div class="hero-actions">
+      <a class="button primary" href="#pledges">7대 목표, 22대 전략 <span>↓</span></a>
+      <a id="statement-link" class="button secondary" href="./statement.html" target="_blank" rel="noopener noreferrer">소견서 <span>→</span></a>
+    </div>
+    <div id="audience-videos" class="audience-videos" aria-label="대상별 영상"></div>
   </section>
 
   <!-- 02. 왜 남진인가? -->
@@ -100,12 +103,12 @@
     </div>
   </section>
 
-  <!-- 04. 7대 대표공약 아코디언 -->
+  <!-- 04. 7대 목표, 22대 전략 아코디언 -->
   <section id="pledges" class="section">
     <div class="section-heading">
       <div>
         <span class="eyebrow">03 / PLEDGES</span>
-        <h2>7대 대표공약</h2>
+        <h2>7대 목표, 22대 전략</h2>
       </div>
       <p>서울시립대의 더 큰 도약을 위한 7가지 핵심 실천 약속</p>
     </div>
@@ -113,7 +116,7 @@
   </section>
 
   <!-- 05. 캠퍼스 환경개선 영상 -->
-  <section id="campus" class="section tinted">
+  <section id="campus" class="section tinted" hidden>
     <div class="section-heading">
       <div>
         <span class="eyebrow">04 / CAMPUS</span>
@@ -132,21 +135,34 @@
     </div>
   </section>
 
-  <!-- 06. 공약 카드뉴스 -->
+  <!-- 06. 공약집 살펴보기 -->
   <section id="cardnews" class="section">
     <div class="section-heading">
       <div>
-        <span class="eyebrow">05 / CARD NEWS</span>
-        <h2>공약 카드뉴스</h2>
+        <span class="eyebrow">05 / PLEDGE BOOK</span>
+        <h2>공약집 살펴보기</h2>
       </div>
-      <p>주요 정책과 비전을 한눈에 보는 카드뉴스</p>
+      <p>공약집을 페이지별로 살펴보세요.</p>
     </div>
-    <div id="cardnews-container" class="cardnews-container">
-      <div class="cardnews-placeholder">
-        <span class="placeholder-icon" aria-hidden="true">📰</span>
-        <strong>카드뉴스 준비 중</strong>
-        <small>등록된 카드뉴스가 순차적으로 업데이트될 예정입니다.</small>
+    <div id="pledge-viewer" class="pledge-viewer" role="region" aria-label="공약집 PDF 뷰어">
+      <div class="pledge-viewer-main">
+        <button type="button" class="pledge-viewer-nav" data-action="previous" aria-label="이전 페이지" disabled>‹</button>
+        <div class="pledge-viewer-viewport" tabindex="0" aria-label="공약집 페이지. 방향키로 페이지 이동">
+          <div class="pledge-viewer-pages"></div>
+          <p class="pledge-viewer-status" role="status" aria-live="polite">공약집을 불러올 준비 중입니다.</p>
+        </div>
+        <button type="button" class="pledge-viewer-nav" data-action="next" aria-label="다음 페이지" disabled>›</button>
       </div>
+      <div class="pledge-viewer-controls">
+        <span class="pledge-viewer-count" aria-live="polite">— / —</span>
+        <div class="pledge-viewer-zoom" aria-label="확대 및 축소">
+          <button type="button" data-action="zoom-out" aria-label="축소" disabled>−</button>
+          <span class="pledge-viewer-zoom-value">100%</span>
+          <button type="button" data-action="zoom-in" aria-label="확대" disabled>+</button>
+          <button type="button" data-action="fit" disabled>화면에 맞춤</button>
+        </div>
+      </div>
+      <a class="pledge-viewer-link" target="_blank" rel="noopener noreferrer" hidden>PDF 새 탭에서 열기 ↗</a>
     </div>
   </section>
 

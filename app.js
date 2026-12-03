@@ -19,7 +19,7 @@ const isStatementPage = document.body.classList.contains('page-statement') || lo
 
 // 1. 내비게이션 주 메뉴 렌더링
 if (data.menu && document.getElementById('menu')) {
-  const menuHtml = `<ul>${data.menu.map(item => {
+  const menuHtml = `<ul>${data.menu.filter(item => item.hidden !== true).map(item => {
     let href = '';
     let isCurrent = false;
 
@@ -133,16 +133,23 @@ if (!isStatementPage) {
 
   // (2) 왜 남진인가? 카드 렌더링
   if (Array.isArray(data.why) && document.getElementById('why-branches')) {
-    setHTML('why-branches', data.why.map((item, index) => `
-      <article class="branch-card" id="why-${escapeHTML(item.id)}">
-        <div class="branch-header">
-          <h3>${index + 1}. ${escapeHTML(item.title)}</h3>
-        </div>
-        <div class="branch-body">
-          <p>${escapeHTML(item.description)}</p>
-        </div>
-      </article>
-    `).join(''));
+    setHTML('why-branches', data.why.map((item, index) => {
+      const photoUrl = safeUrl(item.photo && item.photo.src);
+      if (item.photo && item.photo.src && !photoUrl) console.warn('유효하지 않은 카드 사진 주소입니다.');
+      return `
+        <article class="branch-card" id="why-${escapeHTML(item.id)}">
+          <div class="branch-header">
+            <h3>${index + 1}. ${escapeHTML(item.title)}</h3>
+          </div>
+          <div class="branch-body">
+            <p>${escapeHTML(item.description)}</p>
+          </div>
+          <div class="branch-photo"${photoUrl ? '' : ' aria-hidden="true"'}>
+            ${photoUrl ? `<img src="${escapeHTML(photoUrl)}" alt="${escapeHTML(item.photo.alt)}" loading="lazy">` : ''}
+          </div>
+        </article>
+      `;
+    }).join(''));
   }
 
   // (3) 걸어온 길: 학력, 분야별 경력, 사진
@@ -220,7 +227,7 @@ if (!isStatementPage) {
     }
   }
 
-  // (4) 7대 대표공약 아코디언
+  // (4) 7대 목표, 22대 전략 아코디언
   if (Array.isArray(data.pledges7) && document.getElementById('pledges-grid')) {
     const hasContent = value => typeof value === 'string'
       && value.trim()
@@ -304,7 +311,8 @@ if (!isStatementPage) {
   }
 
   // (5) 캠퍼스 환경개선 영상
-  if (data.campusVideo) {
+  const campusSection = document.getElementById('campus');
+  if (data.campusVideo && campusSection && !campusSection.hidden) {
     if (data.campusVideo.intro && document.getElementById('campus-intro-text')) {
       document.getElementById('campus-intro-text').textContent = data.campusVideo.intro;
     }
@@ -324,19 +332,6 @@ if (!isStatementPage) {
         }
       }
     }
-  }
-
-  // (6) 공약 카드뉴스 (자료 등록 시 전환)
-  if (Array.isArray(data.cardNews) && data.cardNews.length > 0 && document.getElementById('cardnews-container')) {
-    setHTML('cardnews-container', `
-      <div class="cardnews-grid">
-        ${data.cardNews.map(item => `
-          <div class="cardnews-item">
-            <img src="${safeUrl(item.src)}" alt="${escapeHTML(item.alt || '공약 카드뉴스')}" loading="lazy">
-          </div>
-        `).join('')}
-      </div>
-    `);
   }
 
   // (7) 파일 받기
@@ -486,7 +481,7 @@ setDrawer(false, false);
 if (!isStatementPage && drawer) {
   const links = [...drawer.querySelectorAll('nav a[href^="#"]')];
   const sectionIds = ['home', 'why', 'journey', 'pledges', 'campus', 'cardnews', 'downloads', 'archive'];
-  const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+  const sections = sectionIds.map(id => document.getElementById(id)).filter(section => section && !section.hidden);
   let scheduled = false;
 
   function updateScroll() {

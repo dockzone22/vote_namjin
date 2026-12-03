@@ -4,9 +4,9 @@ window.SITE_DATA = {
   menu: [
     { id: 'why', label: '왜 남진인가?' },
     { id: 'journey', label: '걸어온 길' },
-    { id: 'pledges', label: '7대 대표공약' },
-    { id: 'campus', label: '캠퍼스 환경개선' },
-    { id: 'cardnews', label: '공약 카드뉴스' },
+    { id: 'pledges', label: '7대 목표, 22대 전략' },
+    { id: 'campus', label: '캠퍼스 환경개선', hidden: true },
+    { id: 'cardnews', label: '공약집 살펴보기' },
     { id: 'downloads', label: '파일 받기' },
     { id: 'archive', label: '아카이브' }
   ],
@@ -20,10 +20,10 @@ window.SITE_DATA = {
     { title: '직원분들께', url: '' },
     { title: '학생분들께', url: '' }
   ],
-  // 왜 남진인가? 2개 분야
+  // 왜 남진인가? 사진은 각 항목의 photo.src와 photo.alt에 입력합니다.
   why: [
-    { id: 'uos', title: '대학을 깊이 이해하는 경험', description: '약 24년간 교육과 연구, 대학 행정의 현장에서 서울시립대학교와 함께해 왔습니다. 기획처장과 연구·산학협력 보직을 맡고 대형 교육·연구사업을 이끌며 대학의 미래를 준비했습니다. 현장에서 쌓은 이해와 실행력으로 우리 대학에 필요한 변화를 만들어 내겠습니다.' },
-    { id: 'public', title: '대학의 가능성을 넓히는 연결', description: '서울시의 비전과 실천전략을 함께 만들며 중앙정부·지자체·공공기관·민간기업과 긴밀한 협력관계를 쌓아 왔습니다. 언제든 마주 앉아 대학의 과제를 논의할 수 있는 협력 기반을 우리 대학의 성장으로 연결하겠습니다. 필요한 재원과 공간 확보에 총장이 앞장서고, 그 성과는 구성원 모두에게 돌아가도록 하겠습니다.' }
+    { id: 'uos', title: '대학을 깊이 이해하는 경험', description: '약 24년간 교육과 연구, 대학 행정의 현장에서 서울시립대학교와 함께해 왔습니다. 기획처장과 연구·산학협력 보직을 맡고 대형 교육·연구사업을 이끌며 대학의 미래를 준비했습니다. 현장에서 쌓은 이해와 실행력으로 우리 대학에 필요한 변화를 만들어 내겠습니다.', photo: { src: './president_assets/교수님_악수사진.jpg', alt: '도시공간정책 국제컨퍼런스에서 악수하시는 남진 교수님' } },
+    { id: 'public', title: '대학의 가능성을 넓히는 연결', description: '서울시의 비전과 실천전략을 함께 만들며 중앙정부·지자체·공공기관·민간기업과 긴밀한 협력관계를 쌓아 왔습니다. 언제든 마주 앉아 대학의 과제를 논의할 수 있는 협력 기반을 우리 대학의 성장으로 연결하겠습니다. 필요한 재원과 공간 확보에 총장이 앞장서고, 그 성과는 구성원 모두에게 돌아가도록 하겠습니다.', photo: { src: './president_assets/교수님_서울시.jpg', alt: 'G3서울플랜 시민보고회 단체사진' } }
   ],
   // 학력
   education: [
@@ -49,11 +49,11 @@ window.SITE_DATA = {
       id: 'gov',
       label: '중앙정부·지자체',
       items: [
+        { period: '2026.11 – 현재', title: '서울시 청년미래타운 총괄계획가', featured: true },
         { period: '2026.06 – 현재', title: 'G3 서울플랜 기획위원회 균형발전특별분과 위원장', featured: true },
         { period: '2026.07 – 현재', title: '서울시 도시건축공동위원회 위원', featured: true },
         { period: '2025.12 – 현재', title: '서울특별시 도시계획위원회 위원', featured: true },
-        { period: '2020.11 – 2022.11', title: '서울특별시 도시계획위원회 위원' },
-        { period: '2026.11 – 현재', title: '서울시 청년미래타운 총괄계획가' },
+        { period: '2020.11 – 2022.11', title: '서울특별시 도시계획위원회 위원' },        
         { period: '2026.07 – 현재', title: '국토교통부 국토교통 규제합리화 위원회 위원' },        
         { period: '2023.07 – 현재', title: '국무총리실 제주특별자치도지원위원회 위원' },
         { period: '2020.11 – 현재', title: '국토교통부 공공주택통합심의위원회 위원' },             
@@ -93,11 +93,11 @@ window.SITE_DATA = {
   pledges7: [
     { id: 'education', no: '01', field: '교육', title: '가르침이 존중받고 세계와 미래로 열리는 교육', details: [] },
     { id: 'research', no: '02', field: '연구', title: '꿈을 실현하는 연구, 세계와 경쟁하는 연구', details: [] },
-    { id: 'student-growth', no: '03', field: '학생성장', title: '소통으로 설계하고 실천으로 완성하는 학생성장', details: [] },
+    { id: 'student-growth', no: '03', field: '학생성장', title: '더 넓은 경험, 더 든든한 지원, 더 큰 학생성장', details: [] },
     { id: 'future-campus', no: '04', field: '미래캠퍼스', title: '100년 캠퍼스, 다음 100년을 꿈꾸는 미래캠퍼스', featured: true, details: [] },
-    { id: 'industry-collaboration', no: '05', field: '산학협력', title: '서울을 넘어, 함께 크는 산학협력', details: [] },
+    { id: 'industry-collaboration', no: '05', field: '산학협력', title: '다 함께 성장하는 산학협력', details: [] },
     { id: 'workplace', no: '06', field: '일터', title: '헌신이 예우로 돌아오는 일터', details: [] },
-    { id: 'funding', no: '07', field: '재원', title: '약속으로 지키는 재원', details: [] }
+    { id: 'funding', no: '07', field: '재원', title: '안정적인 재정과 압도적 재원 확보', details: [] }
   ],
   // 캠퍼스 환경개선 영상
   campusVideo: {
@@ -106,11 +106,11 @@ window.SITE_DATA = {
     title: '캠퍼스 환경개선 영상',
     intro: '[영상 소개]'
   },
-  // 공약 카드뉴스: 향후 { src: './files/card1.jpg', alt: '카드뉴스 1' } 형태로 추가
+  // 기존 공약 카드뉴스 데이터 보관 (현재 뷰어에는 표시하지 않음)
   cardNews: [],
   // president_assets 폴더에 PDF를 넣고 url에 './president_assets/파일명.pdf'를 지정하면 다운로드 버튼이 활성화됩니다.
   downloads: [
-    { title: '남진 총장 후보자 공약집 (전체본)', format: 'PDF', size: ' ', url: './president_assets/261126_공약집시안_압축.pdf' },
+    { id: 'pledge-book', title: '남진 총장 후보자 공약집 (전체본)', format: 'PDF', size: ' ', url: './president_assets/남진_공약집_261130.pdf' },
     { title: '발전계획서', format: 'PDF', size: '준비 중', url: '' },
     { id: 'statement', title: '총장선거 입후보 소견서', format: 'PDF', size: '', url: './president_assets/261124_입후보소견서.pdf' }
   ],
