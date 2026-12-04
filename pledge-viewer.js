@@ -92,7 +92,6 @@ export function initPledgeViewer(root, downloads, environment = window,
       
       const style = environment.getComputedStyle(viewport);
       const viewportWidth = Math.max(1, viewport.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
-      const viewportHeight = Math.max(1, viewport.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom));
       
       let currentZoom = zoom;
       
@@ -101,6 +100,7 @@ export function initPledgeViewer(root, downloads, environment = window,
           const size = pdfPages[0].getViewport({ scale: 1 });
           currentZoom = viewportWidth / size.width;
         } else {
+          const viewportHeight = Math.max(1, viewport.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom));
           const sizes = pdfPages.map(page => page.getViewport({ scale: 1 }));
           currentZoom = Math.min(viewportWidth / sizes.reduce((sum, size) => sum + size.width, 0),
             viewportHeight / Math.max(...sizes.map(size => size.height)));
@@ -131,6 +131,10 @@ export function initPledgeViewer(root, downloads, environment = window,
       pages.replaceChildren(...canvases);
       zoom = currentZoom;
       status.hidden = true;
+      
+      viewport.classList.toggle('fit-width-mode', fitMode === 'width' && !manualZoom);
+      viewport.classList.toggle('fit-page-mode', fitMode === 'page');
+      
       if (resetScroll) {
         viewport.scrollTop = 0;
         viewport.scrollLeft = 0;
@@ -204,6 +208,7 @@ export function initPledgeViewer(root, downloads, environment = window,
       portrait = matches[0].singlePage !== true && firstSize.width < firstSize.height;
       fitMode = 'width';
       manualZoom = false;
+      viewport.classList.add('fit-width-mode');
       render(true);
     } catch (error) {
       failed = true;

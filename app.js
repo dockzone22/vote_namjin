@@ -216,6 +216,9 @@ if (!isStatementPage) {
         tabindex="0"${index === 0 ? '' : ' hidden'}>
         <div class="journey-career-list">
           ${category.items.map(item => {
+            if (item.divider === true) {
+              return '<div class="journey-divider" aria-hidden="true"></div>';
+            }
             let periodText = '';
             if (Array.isArray(item.periods)) {
               periodText = item.periods.map(p => `${escapeHTML(p.start)} – ${escapeHTML(p.end)}`).join(', ');

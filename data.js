@@ -93,11 +93,13 @@ window.SITE_DATA = {
       id: 'academics_and_social',
       label: '학술·사회',
       items: [
-        { period: '2024.03 – 현재', title: 'KB부동산신탁 사외이사 및 이사회 의장' },
+        { period: '2024.03 – 2026.02', title: '(사)한국도시부동산학회 회장', featured: true },   
         { period: '2022.04 – 현재', title: '(사)한국도시설계학회 상임이사' },
-        { period: '2024.03 – 2026.02', title: '(사)한국도시부동산학회 회장' },        
-        { period: '2023.05 – 2025.02', title: '(사)대한국토도시계획학회 대외협력위원회 위원장' },
-        { period: '2022.11 – 2023.10', title: '메테우스자산운용(주) 사외이사' }                
+        { period: '2023.05 – 2025.02', title: '(사)대한국토도시계획학회 대외협력위원회 위원장' }, 
+        { divider: true },        
+        { period: '2024.03 – 현재', title: 'KB부동산신탁 사외이사 및 이사회 의장', featured: true },
+        { period: '2022.11 – 2023.10', title: '메테우스자산운용(주) 사외이사' }      
+                     
       ]
     }
   ],
