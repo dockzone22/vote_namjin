@@ -904,12 +904,13 @@ main { margin-left: var(--sidebar); }
 }
 .pledge-viewer-viewport {
   min-width: 0;
-  height: clamp(240px, 60vh, 700px);
+  height: clamp(300px, 75vh, 900px);
   overflow: auto;
   background: #e6edf4;
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 12px;
+  scroll-behavior: smooth;
 }
 .pledge-viewer-pages {
   display: flex;
@@ -917,6 +918,7 @@ main { margin-left: var(--sidebar); }
   min-width: 100%;
   justify-content: center;
   align-items: flex-start;
+  gap: 0;
 }
 .pledge-viewer-pages canvas {
   display: block;
@@ -940,7 +942,7 @@ main { margin-left: var(--sidebar); }
   font-weight: 700;
 }
 .pledge-viewer-count { min-width: 90px; text-align: center; }
-.pledge-viewer-zoom { display: flex; align-items: center; gap: 8px; }
+.pledge-viewer-zoom { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .pledge-viewer-zoom button {
   min-width: 44px;
   min-height: 44px;
@@ -950,6 +952,17 @@ main { margin-left: var(--sidebar); }
   background: #fff;
   color: var(--blue);
   font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+.pledge-viewer-zoom button:hover:not(:disabled) {
+  background: #f0f4f9;
+  border-color: var(--blue);
+}
+.pledge-viewer-zoom button[aria-pressed="true"] {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
 }
 .pledge-viewer-zoom-value { min-width: 52px; text-align: center; }
 .pledge-viewer-link {
@@ -1359,7 +1372,9 @@ footer strong { font-size: 24px; color: var(--navy); }
   }
 
   .pledge-viewer-main { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 4px; }
-  .pledge-viewer-viewport { padding: 6px; height: clamp(240px, 50vh, 520px); }
+  .pledge-viewer-viewport { padding: 6px; height: clamp(240px, 70vh, 600px); }
+  .pledge-viewer-zoom { gap: 4px; }
+  .pledge-viewer-zoom button { min-width: 40px; min-height: 40px; padding: 4px 8px; font-size: 14px; }
   .pledge-viewer-controls { gap: 8px 16px; }
 
   /* 아카이브 */

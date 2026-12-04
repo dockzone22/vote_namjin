@@ -20,7 +20,8 @@ export function initPledgeViewer(root, downloads, environment = window,
   const next = button('next');
   const zoomOut = button('zoom-out');
   const zoomIn = button('zoom-in');
-  const fit = button('fit');
+  const fitWidth = button('fit-width');
+  const fitPage = button('fit-page');
   const matches = Array.isArray(downloads) ? downloads.filter(item => item.id === 'pledge-book') : [];
   let url;
   try {
@@ -39,6 +40,8 @@ export function initPledgeViewer(root, downloads, environment = window,
   let portrait = false;
   let current = 1;
   let zoom = 1;
+  let fitMode = 'width';
+  let manualZoom = false;
   let generation = 0;
   let tasks = [];
   let failed = false;
@@ -47,6 +50,16 @@ export function initPledgeViewer(root, downloads, environment = window,
 
   function spreadMode() {
     return portrait && viewport.clientWidth >= 700;
+  }
+
+  function calculateFitWidthZoom() {
+    if (!pdf) return 1;
+    const shown = visiblePages(current, pdf.numPages, spreadMode());
+    const page = pages.querySelector('canvas');
+    if (!page) return 1;
+    const style = environment.getComputedStyle(viewport);
+    const availWidth = Math.max(1, viewport.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+    return availWidth / (parseInt(page.style.width) || availWidth);
   }
 
   function updateControls() {
@@ -58,7 +71,10 @@ export function initPledgeViewer(root, downloads, environment = window,
     next.disabled = failed || shown[shown.length - 1] === pdf.numPages;
     zoomOut.disabled = failed || zoom <= MIN_ZOOM;
     zoomIn.disabled = failed || zoom >= MAX_ZOOM;
-    fit.disabled = failed;
+    fitWidth.disabled = failed;
+    fitPage.disabled = failed;
+    fitWidth.setAttribute('aria-pressed', fitMode === 'width' && !manualZoom ? 'true' : 'false');
+    fitPage.setAttribute('aria-pressed', fitMode === 'page' ? 'true' : 'false');
     return shown;
   }
 
@@ -73,14 +89,26 @@ export function initPledgeViewer(root, downloads, environment = window,
     try {
       const pdfPages = await Promise.all(shown.map(number => pdf.getPage(number)));
       if (version !== generation) return;
-      const sizes = pdfPages.map(page => page.getViewport({ scale: 1 }));
+      
       const style = environment.getComputedStyle(viewport);
-      const width = Math.max(1, viewport.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
-      const height = Math.max(1, viewport.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom));
-      const baseScale = Math.min(width / sizes.reduce((sum, size) => sum + size.width, 0),
-        height / Math.max(...sizes.map(size => size.height)));
+      const viewportWidth = Math.max(1, viewport.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+      const viewportHeight = Math.max(1, viewport.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom));
+      
+      let currentZoom = zoom;
+      
+      if (!manualZoom) {
+        if (fitMode === 'width') {
+          const size = pdfPages[0].getViewport({ scale: 1 });
+          currentZoom = viewportWidth / size.width;
+        } else {
+          const sizes = pdfPages.map(page => page.getViewport({ scale: 1 }));
+          currentZoom = Math.min(viewportWidth / sizes.reduce((sum, size) => sum + size.width, 0),
+            viewportHeight / Math.max(...sizes.map(size => size.height)));
+        }
+      }
+      
       const canvases = pdfPages.map((page, index) => {
-        const pageViewport = page.getViewport({ scale: baseScale * zoom });
+        const pageViewport = page.getViewport({ scale: currentZoom });
         const outputScale = Math.min(environment.devicePixelRatio || 1, 2,
           Math.sqrt(16000000 / (pageViewport.width * pageViewport.height)));
         const canvas = root.ownerDocument.createElement('canvas');
@@ -101,6 +129,7 @@ export function initPledgeViewer(root, downloads, environment = window,
       await Promise.all(tasks.map(task => task.promise));
       if (version !== generation) return;
       pages.replaceChildren(...canvases);
+      zoom = currentZoom;
       status.hidden = true;
       if (resetScroll) {
         viewport.scrollTop = 0;
@@ -131,9 +160,26 @@ export function initPledgeViewer(root, downloads, environment = window,
 
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
-  zoomOut.addEventListener('click', () => { zoom = Math.max(MIN_ZOOM, zoom - 0.25); render(); });
-  zoomIn.addEventListener('click', () => { zoom = Math.min(MAX_ZOOM, zoom + 0.25); render(); });
-  fit.addEventListener('click', () => { zoom = 1; render(true); });
+  zoomOut.addEventListener('click', () => { 
+    manualZoom = true; 
+    zoom = Math.max(MIN_ZOOM, zoom - 0.25); 
+    render(); 
+  });
+  zoomIn.addEventListener('click', () => { 
+    manualZoom = true; 
+    zoom = Math.min(MAX_ZOOM, zoom + 0.25); 
+    render(); 
+  });
+  fitWidth.addEventListener('click', () => { 
+    fitMode = 'width'; 
+    manualZoom = false; 
+    render(true); 
+  });
+  fitPage.addEventListener('click', () => { 
+    fitMode = 'page'; 
+    manualZoom = false; 
+    render(true); 
+  });
   root.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     if (!pdf || failed) return;
@@ -156,6 +202,8 @@ export function initPledgeViewer(root, downloads, environment = window,
       const firstPage = await pdf.getPage(1);
       const firstSize = firstPage.getViewport({ scale: 1 });
       portrait = matches[0].singlePage !== true && firstSize.width < firstSize.height;
+      fitMode = 'width';
+      manualZoom = false;
       render(true);
     } catch (error) {
       failed = true;
@@ -168,7 +216,8 @@ export function initPledgeViewer(root, downloads, environment = window,
     if (viewport.clientWidth === lastWidth && viewport.clientHeight === lastHeight) return;
     lastWidth = viewport.clientWidth;
     lastHeight = viewport.clientHeight;
-    render();
+    if (!manualZoom) render();
+    else render();
   }
   if ('ResizeObserver' in environment) new environment.ResizeObserver(resize).observe(viewport);
   else environment.addEventListener('resize', resize);
