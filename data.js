@@ -55,8 +55,8 @@ window.SITE_DATA = {
       label: '서울시립대',
       items: [
         { period: '2002.12 – 현재', title: '서울시립대학교 도시공학과 교수', featured: true },
-        { period: '2020.09 – 현재', title: '4단계 BK21 미래혁신성장 스마트시티 교육연구단 단장', featured: true },
-        { period: '2019.04 – 2023.12', title: '국토교통부 스마트시티 혁신인재육성사업 사업책임자', featured: true },
+        { period: '2020.09 – 2024.08', title: '4단계 BK21 미래혁신성장 스마트시티 교육연구단 단장', featured: true },
+        { period: '2019.04 – 2025.12', title: '국토교통부 스마트시티 혁신인재육성사업 사업책임자', featured: true },
         { period: '2017.03 – 2019.02', title: '서울시립대학교 기획처장' },
         { period: '2011.09 – 2013.06', title: '서울시립대학교 연구부처장 및 산학협력부단장' },        
         { period: '2007.03 – 2009.02', title: '서울시립대학교 도시과학연구원 기획부장' }
