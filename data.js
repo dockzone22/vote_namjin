@@ -43,9 +43,9 @@ window.SITE_DATA = {
   },
   // 학력
   education: [
-    { degree: '박사', school: '일본 요코하마국립대학교', major: '도시계획학(공학박사)' },
+    { degree: '학사', school: '서울시립대학교', major: '도시공학과(공학사)' },    
     { degree: '석사', school: '서울시립대학교', major: '도시공학과(공학석사)' },
-    { degree: '학사', school: '서울시립대학교', major: '도시공학과(공학사)' }   
+    { degree: '박사', school: '요코하마국립대학교(Yokohama National University)', major: '도시계획전공(공학박사)' }
     
   ],
   // 분야별 경력: 대표 경력으로 강조할 항목에 featured: true를 추가하세요.
@@ -64,7 +64,7 @@ window.SITE_DATA = {
     },
     {
       id: 'gov',
-      label: '중앙정부·지자체',
+      label: '서울시·중앙정부',
       items: [
         { period: '2026.11 – 현재', title: '서울시 청년미래타운 총괄계획가', featured: true },
         { period: '2026.06 – 현재', title: 'G3 서울플랜 기획위원회 균형발전특별분과 위원장', featured: true },
