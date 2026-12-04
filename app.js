@@ -215,12 +215,20 @@ if (!isStatementPage) {
         role="tabpanel" aria-labelledby="journey-tab-${escapeHTML(category.id)}"
         tabindex="0"${index === 0 ? '' : ' hidden'}>
         <div class="journey-career-list">
-          ${category.items.map(item => `
+          ${category.items.map(item => {
+            let periodText = '';
+            if (Array.isArray(item.periods)) {
+              periodText = item.periods.map(p => `${escapeHTML(p.start)} – ${escapeHTML(p.end)}`).join(', ');
+            } else if (item.period) {
+              periodText = escapeHTML(item.period);
+            }
+            return `
             <article class="journey-item${item.featured === true ? ' journey-item--featured' : ''}">
-              <span class="journey-period">${escapeHTML(item.period)}</span>
+              <span class="journey-period">${periodText}</span>
               <h4 class="journey-title">${escapeHTML(item.title)}</h4>
             </article>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
       </div>
     `).join('');

@@ -17,13 +17,13 @@ window.SITE_DATA = {
   ],
   // 유튜브 주소를 입력하면 영상이 표시됩니다. 대상별 영상은 빈 주소일 때 준비 중으로 표시됩니다.
   heroVideo: {
-    src: 'https://youtu.be/XYu0k9SDV7w',
+    src: 'https://youtu.be/WjWHryY3y4c',
     title: '남진 총장 후보 대표 영상'
   },
   audienceVideos: [
-    { title: '교수님들께', url: 'https://youtu.be/nrdJf9StoVU' },
-    { title: '직원·조교 선생님들께', url: 'https://youtu.be/3j7xhVo9c2o' },
-    { title: '학생 여러분들께', url: 'https://youtu.be/hLihAFl-u6k' }
+    { title: '교수님들께', url: 'https://youtu.be/iHnThka7FF4' },
+    { title: '직원·조교 선생님들께', url: 'https://youtu.be/SSpLZfB45K8' },
+    { title: '학생 여러분들께', url: 'https://youtu.be/DDfghHT_JrE' }
   ],
   // 왜 남진인가? 사진은 각 항목의 photo.src와 photo.alt에 입력합니다.
   why: [
@@ -67,22 +67,21 @@ window.SITE_DATA = {
       label: '서울시·중앙정부',
       items: [
         { period: '2026.11 – 현재', title: '서울시 청년미래타운 총괄계획가', featured: true },
-        { period: '2026.06 – 현재', title: 'G3 서울플랜 기획위원회 균형발전특별분과 위원장', featured: true },
-        { period: '2026.07 – 현재', title: '서울시 도시건축공동위원회 위원', featured: true },
-        { period: '2025.12 – 현재', title: '서울특별시 도시계획위원회 위원', featured: true },
-        { period: '2020.11 – 2022.11', title: '서울특별시 도시계획위원회 위원' },        
+        { period: '2026.06 – 현재', title: '서울시 G3 기획위원회 균형발전특별분과 위원장', featured: true },
+        { title: '서울시 도시·건축공동위원회 위원', featured: true, periods: [{ start: '2021.01', end: '2024.11' }, { start: '2026.07', end: '현재' }] },
+        { title: '서울시 도시계획위원회 위원', featured: true, periods: [{ start: '2020.01', end: '2024.11' }, { start: '2025.12', end: '현재' }] },     
         { period: '2026.07 – 현재', title: '국토교통부 국토교통 규제합리화 위원회 위원' },        
         { period: '2023.07 – 현재', title: '국무총리실 제주특별자치도지원위원회 위원' },
-        { period: '2020.11 – 현재', title: '국토교통부 공공주택통합심의위원회 위원' },             
-        { period: '2022.05 – 2025.12', title: '서울특별시 도시경쟁력 포럼 전문가 위원' },   
-        { period: '2021.12 – 2025.12', title: '산업통상자원부 노후거점산업단지 경쟁력강화 추진위원회 위원' }      
+        { period: '2021.09 – 2024.08', title: '국토교통부 공공주택통합심의위원회 위원' },             
+        { period: '2022.05 – 2025.12', title: '서울특별시 도시경쟁력포럼 전문가 위원' },   
+        { period: '2021.12 – 2025.12', title: '산업통상자원부 노후거점산업단지 경쟁력강화추진위원회 위원' }      
       ]
     },
     {
       id: 'public',
       label: '공공기관',
       items: [
-        { period: '2022.05 – 2026.09', title: '서울주택도시공사(SH) 비상임이사 및 이사회 의장', featured: true },
+        { period: '2022.05 – 2026.09', title: '서울주택도시개발공사(SH) 비상임이사 및 이사회 의장', featured: true },
         { period: '2025.05 – 현재', title: '서울교통공사 사업개발 자문위원단 자문위원' },
         { period: '2022.01 – 현재', title: '한국토지주택공사(LH) 기술심사평가 위원' },
         { period: '2019.01 – 현재', title: '경기도시공사(GH) 기술자문위원회 위원' },
