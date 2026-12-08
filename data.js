@@ -12,7 +12,7 @@ window.SITE_DATA = {
   ],
   // SNS 채널 주소가 비어 있으면 해당 링크가 표시되지 않습니다.
   socialLinks: [
-    { label: 'Instagram', url: 'https://www.instagram.com/namjin_uos/' },
+    { label: 'Instagram', url: '' },
     { label: 'YouTube', url: 'https://youtube.com/@uos_jinnam?si=RKxAlBiTMjxdcY1g' }
   ],
   // 유튜브 주소를 입력하면 영상이 표시됩니다. 대상별 영상은 빈 주소일 때 준비 중으로 표시됩니다.
