@@ -6,8 +6,8 @@ import vm from 'node:vm';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const dataSource = await readFile(new URL('../data.js', import.meta.url), 'utf8');
 const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
-const ids = ['why', 'journey', 'pledges', 'downloads', 'cardnews', 'archive'];
-const labels = ['WHY NAM JIN', 'JOURNEY', 'PLEDGES', 'DOWNLOADS', 'PLEDGE BOOK', 'ARCHIVE'];
+const ids = ['why', 'journey', 'pledges', 'pledge-overview', 'downloads', 'cardnews', 'archive'];
+const labels = ['WHY NAM JIN', 'JOURNEY', 'PLEDGES', 'SUMMARY VIDEO', 'DOWNLOADS', 'PLEDGE BOOK', 'ARCHIVE'];
 
 test('visible section and menu orders match with continuous numbers', () => {
   const sections = [...html.matchAll(/<section id="([^"]+)" class="section[^"]*"([^>]*)>\s*<div class="section-heading">([\s\S]*?)<\/div>\s*<\/div>/g)];
@@ -22,10 +22,18 @@ test('visible section and menu orders match with continuous numbers', () => {
   assert.equal(context.window.SITE_DATA.menu.find(item => item.id === 'campus').hidden, true);
 });
 
+test('candidate and pledge overview contains a local video with playback controls', async () => {
+  const section = html.match(/<section id="pledge-overview"[\s\S]*?<\/section>/)[0];
+  assert.match(section, /<video\b[^>]*\bcontrols\b[^>]*\bplaysinline\b/);
+  assert.match(section, /<source src="\.\/president_assets\/pledge_video\.mp4" type="video\/mp4">/);
+  const video = await readFile(new URL('../president_assets/pledge_video.mp4', import.meta.url));
+  assert.ok(video.length > 0);
+});
+
 test('scroll spy selects the correct reordered section on desktop and mobile', () => {
   for (const mobile of [false, true]) {
     let activeIndex = 0;
-    const allIds = ['home', 'why', 'journey', 'pledges', 'campus', 'downloads', 'cardnews', 'archive'];
+    const allIds = ['home', 'why', 'journey', 'pledges', 'campus', 'pledge-overview', 'downloads', 'cardnews', 'archive'];
     const links = ids.map(id => ({
       hash: `#${id}`,
       attributes: {},

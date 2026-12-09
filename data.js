@@ -6,6 +6,7 @@ window.SITE_DATA = {
     { id: 'journey', label: '걸어온 길' },
     { id: 'pledges', label: '7대 목표, 22대 전략' },
     { id: 'campus', label: '캠퍼스 환경개선', hidden: true },
+    { id: 'pledge-overview', label: '후보·공약 한눈에 보기' },
     { id: 'downloads', label: '파일 받기' },
     { id: 'cardnews', label: '공약집 살펴보기' },
     { id: 'archive', label: '아카이브' }

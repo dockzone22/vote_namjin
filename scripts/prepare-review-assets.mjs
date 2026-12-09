@@ -13,6 +13,7 @@ const allowedFiles = [
   "styles.css",
   "data.js",
   "app.js",
+  "president_assets/pledge_video.mp4",
   "president_assets/jin_nam.jpg",
   "president_assets/교수님니트_가장긴거.jpg",
   "president_assets/261124_입후보소견서.pdf",

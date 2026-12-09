@@ -96,6 +96,7 @@ main { margin-left: var(--sidebar); }
   line-height: 1.1;
   color: #ffffff;
 }
+.brand-candidate { font-size: 36px; }
 .brand-title {
   font-size: 13.5px;
   font-weight: 500;
@@ -292,6 +293,15 @@ main { margin-left: var(--sidebar); }
   background: #000;
   object-fit: cover;
   box-shadow: 0 12px 32px rgba(0, 26, 54, 0.08);
+}
+.pledge-overview-video {
+  display: block;
+  width: 100%;
+  max-width: 860px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 4px;
+  background: #000;
 }
 .audience-videos {
   display: grid;
