@@ -6,7 +6,6 @@ window.SITE_DATA = {
     { id: 'journey', label: '걸어온 길' },
     { id: 'pledges', label: '7대 목표, 22대 전략' },
     { id: 'campus', label: '캠퍼스 환경개선', hidden: true },
-    { id: 'pledge-overview', label: '후보·공약 한눈에 보기' },
     { id: 'downloads', label: '파일 받기' },
     { id: 'cardnews', label: '공약집 살펴보기' },
     { id: 'archive', label: '아카이브' }
@@ -147,10 +146,9 @@ window.SITE_DATA = {
       { title: '발전기금 확충과 운용체계 혁신', description: ['발전기금 모금 전담기구 신설', '기부를 이끌어내는 설계', '기금 운용의 전문화와 투명성'] }
     ] }
   ],
-  // 캠퍼스 환경개선 영상
+  // 유튜브 업로드 후 영상 주소를 url에 입력합니다.
   campusVideo: {
-    src: '',
-    poster: '',
+    url: 'https://youtu.be/UI6PU5EyG_A',
     title: '캠퍼스 환경개선 영상',
     intro: '[영상 소개]'
   },
@@ -158,7 +156,7 @@ window.SITE_DATA = {
   cardNews: [],
   // president_assets 폴더에 PDF를 넣고 url에 './president_assets/파일명.pdf'를 지정하면 다운로드 버튼이 활성화됩니다.
   downloads: [
-    { id: 'pledge-book', title: '남진 총장 후보자 공약집 (전체본)', format: 'PDF', size: ' ', url: './president_assets/선거공보_공약집_온라인_남진_기호4번.pdf', singlePage: true },
+    { id: 'pledge-book', title: '남진 총장 후보자 공약집 (전체본)', format: 'PDF', size: '', url: './president_assets/선거공보_공약집_온라인_남진_기호4번.pdf', singlePage: true },
     { id: 'statement', title: '총장선거 입후보 소견서', format: 'PDF', size: '', url: './president_assets/남진_입후보소견서.pdf' }
   ],
   archive: [

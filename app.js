@@ -368,24 +368,26 @@ if (!isStatementPage) {
     });
   }
 
+  const overviewTrigger = document.getElementById('pledge-overview-trigger');
+  const overviewContent = document.getElementById('pledge-overview-content');
+  if (overviewTrigger && overviewContent) {
+    overviewTrigger.addEventListener('click', () => {
+      const expanded = overviewTrigger.getAttribute('aria-expanded') === 'true';
+      overviewTrigger.setAttribute('aria-expanded', String(!expanded));
+      overviewContent.hidden = expanded;
+      overviewTrigger.querySelector('.pledge-overview-toggle').textContent = expanded ? '펼치기 +' : '접기 −';
+    });
+  }
+
   // (5) 캠퍼스 환경개선 영상
   const campusSection = document.getElementById('campus');
   if (data.campusVideo && campusSection && !campusSection.hidden) {
-    if (data.campusVideo.src) {
-      const cvUrl = safeUrl(data.campusVideo.src);
-      if (cvUrl) {
-        const cslot = document.getElementById('campus-video-slot');
-        if (cslot) {
-          const cvideo = document.createElement('video');
-          cvideo.src = cvUrl;
-          if (data.campusVideo.poster) cvvideo.poster = safeUrl(data.campusVideo.poster);
-          cvideo.playsInline = true;
-          cvideo.controls = true;
-          cvideo.className = 'campus-video-element';
-          cvideo.setAttribute('aria-label', data.campusVideo.title || '캠퍼스 환경개선 영상');
-          cslot.replaceWith(cvideo);
-        }
-      }
+    const campusId = youtubeId(data.campusVideo.url);
+    const campusSlot = document.getElementById('campus-video-slot');
+    if (campusId && campusSlot) {
+      const campusPlayer = createYoutubePlayer(campusId, data.campusVideo.title);
+      campusPlayer.className = 'campus-video-element';
+      campusSlot.replaceWith(campusPlayer);
     }
   }
 
@@ -535,7 +537,7 @@ setDrawer(false, false);
 // 4. 스크롤 감지 (ScrollSpy) & 맨 위로 가기 버튼
 if (!isStatementPage && drawer) {
   const links = [...drawer.querySelectorAll('nav a[href^="#"]')];
-  const sectionIds = ['home', 'why', 'journey', 'pledges', 'campus', 'pledge-overview', 'downloads', 'cardnews', 'archive'];
+  const sectionIds = ['home', 'why', 'journey', 'pledges', 'downloads', 'cardnews', 'archive'];
   const sections = sectionIds.map(id => document.getElementById(id)).filter(section => section && !section.hidden);
   let scheduled = false;
 

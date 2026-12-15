@@ -111,14 +111,29 @@
       </div>
     </div>
     <div id="pledges-grid" class="pledges7-grid"></div>
+    <div class="pledge-overview" id="pledge-overview">
+      <h3 class="pledge-overview-heading">
+        <button type="button" class="pledge-overview-trigger" id="pledge-overview-trigger"
+          aria-expanded="false" aria-controls="pledge-overview-content">
+          <span>후보 공약 한눈에 보기</span>
+          <span class="pledge-overview-toggle">펼치기 +</span>
+        </button>
+      </h3>
+      <div id="pledge-overview-content" class="pledge-overview-content" hidden>
+        <video class="pledge-overview-video" controls playsinline preload="metadata" aria-label="후보·공약 한눈에 보기 영상">
+          <source src="./president_assets/pledge_video.mp4" type="video/mp4">
+          브라우저에서 영상을 재생할 수 없습니다.
+        </video>
+      </div>
+    </div>
   </section>
 
-  <!-- 05. 캠퍼스 환경개선 영상 -->
-  <section id="campus" class="section tinted" hidden>
+  <!-- 04. 미래 캠퍼스 영상 -->
+  <section id="campus" class="section tinted">
     <div class="section-heading">
       <div>
         <span class="eyebrow">04 / CAMPUS</span>
-        <h2>캠퍼스 환경개선</h2>
+        <h2>다음 100년을 꿈꾸는 미래 캠퍼스</h2>
       </div>
     </div>
     <div class="campus-layout">
@@ -130,20 +145,6 @@
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- 04. 후보·공약 한눈에 보기 -->
-  <section id="pledge-overview" class="section">
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow">04 / SUMMARY VIDEO</span>
-        <h2>후보·공약 한눈에 보기</h2>
-      </div>
-    </div>
-    <video class="pledge-overview-video" controls playsinline preload="metadata" aria-label="후보·공약 한눈에 보기 영상">
-      <source src="./president_assets/pledge_video.mp4" type="video/mp4">
-      브라우저에서 영상을 재생할 수 없습니다.
-    </video>
   </section>
 
   <!-- 05. 파일 받기 -->

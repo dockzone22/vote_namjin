@@ -113,7 +113,9 @@ test("home elements keep the requested order and responsive layouts", () => {
   assert.match(css, /\.audience-videos\s*\{[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);[^}]*gap: 12px;/);
   assert.match(css, /\.audience-video-thumbnail\s*\{[^}]*aspect-ratio: 16 \/ 9;/);
   assert.match(css, /@media \(max-width: 760px\)\s*\{\s*\.audience-videos\s*\{\s*grid-template-columns: 1fr;/);
-  assert.match(css, /\.hero-video-element, \.campus-video-element\s*\{[^}]*width: 100%;[^}]*aspect-ratio: 16 \/ 9;/);
+  assert.match(css, /\.hero-video-element\s*\{[^}]*width: 100%;[^}]*aspect-ratio: 16 \/ 9;/);
+  assert.match(css, /\.pledge-overview-video\s*\{[^}]*width: 100%;[^}]*height: auto;/);
+  assert.match(css, /\.campus-video-element\s*\{[^}]*width: 100%;[^}]*aspect-ratio: 16 \/ 9;/);
   assert.match(css, /\.tree-branches\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(max-width: 760px\)\s*\{\s*\.tree-branches\s*\{\s*grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(css, /\.branch-photo\s*\{[^}]*aspect-ratio: 16 \/ 9;/);
@@ -165,20 +167,29 @@ test("missing and invalid card photo data do not render broken image tags", () =
   assert.equal(result.warnings.length, 1);
 });
 
-test("hidden campus is excluded from both menus and does not load video; restored settings enable both", () => {
-  assert.match(html, /<section id="campus"[^>]*\shidden>/);
+test("campus YouTube video is configured by URL without adding a menu item", () => {
+  assert.match(html, /<section id="campus" class="section tinted">/);
+  assert.match(html, /<h2>다음 100년을 꿈꾸는 미래 캠퍼스<\/h2>/);
   assert.match(css, /\[hidden\]\s*\{\s*display:\s*none\s*!important;/);
   for (const statement of [false, true]) {
-    const result = render({ statement, changeData: data => { data.campusVideo.src = "./test.mp4"; } });
+    const result = render({ hidden: false, statement, changeData: data => { data.campusVideo.url = "https://youtu.be/abcdefghijk"; } });
     assert.doesNotMatch(result.menu.innerHTML, /#campus/);
     assert.match(result.menu.innerHTML, /#pledges">7대 목표, 22대 전략/);
-    assert.equal(result.slot.video, undefined);
+    if (statement) {
+      assert.equal(result.slot.video, undefined);
+    } else {
+      assert.equal(result.slot.video.src, "https://www.youtube.com/embed/abcdefghijk");
+      assert.equal(result.slot.video.title, "캠퍼스 환경개선 영상");
+      assert.equal(result.slot.video.className, "campus-video-element");
+      assert.equal(result.slot.video.allowFullscreen, true);
+      assert.doesNotMatch(result.slot.video.src, /autoplay/);
+    }
   }
-  const restored = render({ hidden: false, changeData: data => {
-    data.menu.find(item => item.id === "campus").hidden = false;
-    data.campusVideo.src = "./test.mp4";
-  } });
-  assert.match(restored.menu.innerHTML, /href="#campus"/);
-  assert.equal(restored.slot.video.src, "http://localhost/test.mp4");
-  assert.equal(restored.slot.video.controls, true);
+  assert.match(dataSource, /campusVideo:\s*\{\s*url:\s*''/);
+});
+
+test("campus video remains a placeholder until a YouTube URL is configured", () => {
+  const result = render({ hidden: false });
+  assert.equal(result.slot.video, undefined);
+  assert.match(dataSource, /campusVideo:\s*\{\s*url:\s*''/);
 });

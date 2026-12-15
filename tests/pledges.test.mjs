@@ -10,6 +10,17 @@ const css = await readFile(new URL('../styles.css', import.meta.url), 'utf8');
 function render(changeData = () => {}) {
   const panels = {};
   const triggers = [];
+  const overviewContent = { hidden: true };
+  const overviewLabel = { textContent: '펼치기 +' };
+  const overviewTrigger = {
+    attributes: { 'aria-expanded': 'false' },
+    getAttribute(name) { return this.attributes[name]; },
+    setAttribute(name, value) { this.attributes[name] = value; },
+    querySelector() { return overviewLabel; },
+    addEventListener(name, callback) { this.click = callback; }
+  };
+  panels['pledge-overview-trigger'] = overviewTrigger;
+  panels['pledge-overview-content'] = overviewContent;
   const grid = {
     innerHTML: '',
     querySelectorAll: selector => selector === '.pledge-trigger' ? triggers : [],
@@ -50,7 +61,7 @@ function render(changeData = () => {}) {
     triggers.push(trigger);
   }
   vm.runInContext(app, context);
-  return { grid, triggers, data: context.window.SITE_DATA };
+  return { grid, triggers, overviewTrigger, overviewContent, overviewLabel, data: context.window.SITE_DATA };
 }
 
 test('empty goals are displayed without creating strategies', () => {
@@ -135,4 +146,21 @@ test('goals open and close independently', () => {
   second.click();
   assert.equal(second.getAttribute('aria-expanded'), 'false');
   assert.equal(second.panel.inert, true);
+});
+
+test('overview toggles independently of the pledge cards', () => {
+  const { triggers, overviewTrigger, overviewContent, overviewLabel } = render();
+  triggers[0].click();
+  overviewTrigger.click();
+  assert.equal(overviewTrigger.getAttribute('aria-expanded'), 'true');
+  assert.equal(overviewContent.hidden, false);
+  assert.equal(overviewLabel.textContent, '접기 −');
+  assert.equal(triggers[0].getAttribute('aria-expanded'), 'true');
+  triggers[0].click();
+  assert.equal(overviewContent.hidden, false);
+  overviewTrigger.click();
+  assert.equal(overviewTrigger.getAttribute('aria-expanded'), 'false');
+  assert.equal(overviewContent.hidden, true);
+  assert.equal(overviewLabel.textContent, '펼치기 +');
+  assert.equal(triggers[0].getAttribute('aria-expanded'), 'false');
 });
