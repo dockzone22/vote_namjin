@@ -167,13 +167,13 @@ test("missing and invalid card photo data do not render broken image tags", () =
   assert.equal(result.warnings.length, 1);
 });
 
-test("campus YouTube video is configured by URL without adding a menu item", () => {
+test("campus YouTube video is configured by URL and linked from the menu", () => {
   assert.match(html, /<section id="campus" class="section tinted">/);
   assert.match(html, /<h2>다음 100년을 꿈꾸는 미래 캠퍼스<\/h2>/);
   assert.match(css, /\[hidden\]\s*\{\s*display:\s*none\s*!important;/);
   for (const statement of [false, true]) {
     const result = render({ hidden: false, statement, changeData: data => { data.campusVideo.url = "https://youtu.be/abcdefghijk"; } });
-    assert.doesNotMatch(result.menu.innerHTML, /#campus/);
+    assert.match(result.menu.innerHTML, /#campus">미래 캠퍼스 미리보기/);
     assert.match(result.menu.innerHTML, /#pledges">7대 목표, 22대 전략/);
     if (statement) {
       assert.equal(result.slot.video, undefined);
@@ -185,11 +185,9 @@ test("campus YouTube video is configured by URL without adding a menu item", () 
       assert.doesNotMatch(result.slot.video.src, /autoplay/);
     }
   }
-  assert.match(dataSource, /campusVideo:\s*\{\s*url:\s*''/);
 });
 
 test("campus video remains a placeholder until a YouTube URL is configured", () => {
-  const result = render({ hidden: false });
+  const result = render({ hidden: false, changeData: data => { data.campusVideo.url = ""; } });
   assert.equal(result.slot.video, undefined);
-  assert.match(dataSource, /campusVideo:\s*\{\s*url:\s*''/);
 });

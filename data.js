@@ -5,14 +5,14 @@ window.SITE_DATA = {
     { id: 'why', label: '왜 남진인가?' },
     { id: 'journey', label: '걸어온 길' },
     { id: 'pledges', label: '7대 목표, 22대 전략' },
-    { id: 'campus', label: '캠퍼스 환경개선', hidden: true },
+    { id: 'campus', label: '미래 캠퍼스 미리보기' },
     { id: 'downloads', label: '파일 받기' },
     { id: 'cardnews', label: '공약집 살펴보기' },
     { id: 'archive', label: '아카이브' }
   ],
   // SNS 채널 주소가 비어 있으면 해당 링크가 표시되지 않습니다.
   socialLinks: [
-    { label: 'Instagram', url: '' },
+    { label: 'Instagram', url: 'https://www.instagram.com/namjin.uos/' },
     { label: 'YouTube', url: 'https://youtube.com/@uos_jinnam?si=RKxAlBiTMjxdcY1g' }
   ],
   // 유튜브 주소를 입력하면 영상이 표시됩니다. 대상별 영상은 빈 주소일 때 준비 중으로 표시됩니다.
@@ -125,7 +125,7 @@ window.SITE_DATA = {
       { title: '서울시청 인턴제와 글로벌·비교과 경험 확대', description: ['현장실습·해외탐방', '국내탐방·리더십 강연'] },
       { title: '학생복지 확대와 학생자치 활성화', description: ['기숙사 확대·셔틀버스', '생활비성 장학금'] }
     ] },
-    { id: 'future-campus', no: '04', field: '미래캠퍼스', title: '100년 캠퍼스, 다음 100년을 꿈꾸는 미래캠퍼스', featured: false, details: [
+    { id: 'future-campus', no: '04', field: '미래캠퍼스', title: '100년 캠퍼스, 다음 100년을 꿈꾸는 미래캠퍼스', featured: true, details: [
       { title: '다시 짓는 백년 캠퍼스', description: ['100년 캠퍼스 마스터플랜', '지식·공간 클러스터링', '미래공간 확충', '아름답고 건강한 캠퍼스'] },
       { title: '학교 가는 길도 캠퍼스', description: ['기다리지 않는 등굣길', '쾌적하고 안전한 통학길'] },
       { title: '학교 밖 마이크로 캠퍼스 확대', description: ['사는 곳 가까이, 권역별 캠퍼스', '학교 옆 공유 캠퍼스', 'UOS 센트럴 허브 캠퍼스'] }

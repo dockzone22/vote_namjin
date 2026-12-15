@@ -6,7 +6,7 @@ import vm from 'node:vm';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const dataSource = await readFile(new URL('../data.js', import.meta.url), 'utf8');
 const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
-const ids = ['why', 'journey', 'pledges', 'downloads', 'cardnews', 'archive'];
+const ids = ['why', 'journey', 'pledges', 'campus', 'downloads', 'cardnews', 'archive'];
 const sectionIds = ['why', 'journey', 'pledges', 'campus', 'downloads', 'cardnews', 'archive'];
 const labels = ['WHY NAM JIN', 'JOURNEY', 'PLEDGES', 'CAMPUS', 'DOWNLOADS', 'PLEDGE BOOK', 'ARCHIVE'];
 
@@ -19,7 +19,7 @@ test('visible section and menu orders match with continuous numbers', () => {
   const context = { window: {} };
   vm.runInNewContext(dataSource, context);
   assert.deepEqual(Array.from(context.window.SITE_DATA.menu.filter(item => !item.hidden), item => item.id), ids);
-  assert.equal(context.window.SITE_DATA.menu.find(item => item.id === 'campus').hidden, true);
+  assert.equal(context.window.SITE_DATA.menu.find(item => item.id === 'campus').label, '미래 캠퍼스 미리보기');
 });
 
 test('overview is initially collapsed beneath the pledge cards and retains the local video', async () => {
@@ -82,8 +82,5 @@ test('scroll spy selects the correct reordered section on desktop and mobile', (
       assert.deepEqual(links.filter(link => link.classList.active).map(link => link.hash), [`#${id}`]);
       assert.equal(links.find(link => link.hash === `#${id}`).attributes['aria-current'], 'location');
     }
-    activeIndex = allIds.indexOf('campus');
-    events.scroll();
-    assert.deepEqual(links.filter(link => link.classList.active).map(link => link.hash), ['#pledges']);
   }
 });
