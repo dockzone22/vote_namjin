@@ -17,6 +17,121 @@ const safeUrl = value => {
 
 const isStatementPage = document.body.classList.contains('page-statement') || location.pathname.endsWith('statement.html');
 
+function initBranchSlideshow(slideshow) {
+  const images = [...slideshow.querySelectorAll('img')];
+  const hint = slideshow.querySelector('.branch-slideshow-hint');
+  const feedback = slideshow.querySelector('.branch-slideshow-feedback');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const states = images.map(() => 'loading');
+  let current = 0;
+  let playing = !motion.matches;
+  let visible = false;
+  let timer = null;
+  let feedbackTimer = null;
+  let touchInteraction = false;
+
+  function updateControls() {
+    hint.textContent = playing ? '클릭하여 정지' : '클릭하여 재생';
+    slideshow.setAttribute('aria-label', playing ? '사진 슬라이드쇼 일시정지' : '사진 슬라이드쇼 재생');
+  }
+
+  function show(index) {
+    if (states[index] !== 'loaded') return;
+    images.forEach((image, i) => {
+      image.classList.toggle('is-current', i === index);
+      image.setAttribute('aria-hidden', String(i !== index));
+    });
+    current = index;
+  }
+
+  function schedule() {
+    const shouldRun = playing && visible && !document.hidden && current >= 0
+      && states[current] === 'loaded' && states.filter(state => state !== 'failed').length >= 2;
+    if (!shouldRun) {
+      if (timer !== null) window.clearTimeout(timer);
+      timer = null;
+      return;
+    }
+    if (timer !== null) return;
+    timer = window.setTimeout(() => {
+      timer = null;
+      for (let offset = 1; offset < images.length; offset++) {
+        const index = (current + offset) % images.length;
+        if (states[index] === 'loaded') {
+          show(index);
+          break;
+        }
+      }
+      schedule();
+    }, 4000);
+  }
+
+  images.forEach((image, index) => {
+    function loaded() {
+      states[index] = 'loaded';
+      if (current < 0) show(index);
+      schedule();
+    }
+    function failed() {
+      states[index] = 'failed';
+      console.warn('슬라이드 사진을 불러오지 못했습니다:', image.src);
+      if (current === index) {
+        image.classList.remove('is-current');
+        image.setAttribute('aria-hidden', 'true');
+        current = -1;
+        const replacement = states.indexOf('loaded');
+        if (replacement >= 0) show(replacement);
+      }
+      schedule();
+    }
+    image.addEventListener('load', loaded);
+    image.addEventListener('error', failed);
+    if (image.complete) {
+      if (image.naturalWidth) loaded();
+      else failed();
+    }
+  });
+  slideshow.addEventListener('pointerdown', event => { touchInteraction = event.pointerType === 'touch'; });
+  slideshow.addEventListener('pointercancel', () => { touchInteraction = false; });
+  slideshow.addEventListener('click', () => {
+    playing = !playing;
+    updateControls();
+    schedule();
+    if (touchInteraction) {
+      if (feedbackTimer !== null) window.clearTimeout(feedbackTimer);
+      feedback.textContent = playing ? '재생 중' : '일시정지됨';
+      slideshow.classList.add('is-feedback');
+      feedbackTimer = window.setTimeout(() => {
+        slideshow.classList.remove('is-feedback');
+        feedbackTimer = null;
+      }, 1600);
+    }
+    touchInteraction = false;
+  });
+  document.addEventListener('visibilitychange', schedule);
+  motion.addEventListener('change', event => {
+    if (event.matches) playing = false;
+    updateControls();
+    schedule();
+  });
+  if ('IntersectionObserver' in window) {
+    new window.IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      schedule();
+    }).observe(slideshow);
+  } else {
+    const checkVisibility = () => {
+      const rect = slideshow.getBoundingClientRect();
+      visible = rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+      schedule();
+    };
+    window.addEventListener('scroll', checkVisibility, { passive: true });
+    window.addEventListener('resize', checkVisibility);
+    checkVisibility();
+  }
+  updateControls();
+}
+
 // 1. 내비게이션 주 메뉴 렌더링
 if (data.menu && document.getElementById('menu')) {
   const menuHtml = `<ul>${data.menu.filter(item => item.hidden !== true).map(item => {
@@ -146,6 +261,24 @@ if (!isStatementPage) {
     setHTML('why-branches', data.why.map((item, index) => {
       const photoUrl = safeUrl(item.photo && item.photo.src);
       if (item.photo && item.photo.src && !photoUrl) console.warn('유효하지 않은 카드 사진 주소입니다.');
+      const photos = Array.isArray(item.photos) ? item.photos.filter(Boolean).map(photo => ({
+        ...photo, url: safeUrl(photo.src)
+      })).filter(photo => {
+        if (!photo.url) console.warn('유효하지 않은 슬라이드 사진 주소입니다.');
+        return photo.url;
+      }) : [];
+      const photoHTML = photos.length > 1 ? `
+        <button type="button" class="branch-photo branch-slideshow" aria-label="사진 슬라이드쇼 일시정지">
+          ${photos.map((photo, i) => `<img src="${escapeHTML(photo.url)}" alt="${escapeHTML(photo.alt)}" aria-hidden="${i !== 0}" class="${i === 0 ? 'is-current' : ''}" style="object-position: ${/^\d{1,3}% \d{1,3}%$/.test(photo.position) ? photo.position : '50% 50%'}">`).join('')}
+          <span class="branch-slideshow-hint" aria-hidden="true">클릭하여 정지</span>
+          <span class="branch-slideshow-feedback" aria-hidden="true"></span>
+        </button>` : photos.length === 1 ? `
+          <div class="branch-photo">
+            <img src="${escapeHTML(photos[0].url)}" alt="${escapeHTML(photos[0].alt)}" loading="lazy" style="object-position: ${/^\d{1,3}% \d{1,3}%$/.test(photos[0].position) ? photos[0].position : '50% 50%'}">
+          </div>` : `
+          <div class="branch-photo"${photoUrl ? '' : ' aria-hidden="true"'}>
+            ${photoUrl ? `<img src="${escapeHTML(photoUrl)}" alt="${escapeHTML(item.photo.alt)}" loading="lazy">` : ''}
+          </div>`;
       return `
         <article class="branch-card" id="why-${escapeHTML(item.id)}">
           <div class="branch-header">
@@ -154,12 +287,14 @@ if (!isStatementPage) {
           <div class="branch-body">
             <p>${escapeHTML(item.description)}</p>
           </div>
-          <div class="branch-photo"${photoUrl ? '' : ' aria-hidden="true"'}>
-            ${photoUrl ? `<img src="${escapeHTML(photoUrl)}" alt="${escapeHTML(item.photo.alt)}" loading="lazy">` : ''}
-          </div>
+          ${photoHTML}
         </article>
       `;
     }).join(''));
+    const branches = document.getElementById('why-branches');
+    if (typeof branches.querySelectorAll === 'function') {
+      branches.querySelectorAll('.branch-slideshow').forEach(initBranchSlideshow);
+    }
   }
 
   if (data.presidentVision && document.getElementById('president-vision')) {

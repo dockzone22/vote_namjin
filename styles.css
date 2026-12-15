@@ -456,6 +456,43 @@ main { margin-left: var(--sidebar); }
   height: 100%;
   object-fit: cover;
 }
+.branch-slideshow {
+  display: block;
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.branch-slideshow img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+.branch-slideshow img.is-current { opacity: 1; }
+.branch-slideshow-hint,
+.branch-slideshow-feedback {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: rgba(0, 26, 54, 0.85);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+}
+.branch-slideshow:focus-visible .branch-slideshow-hint,
+.branch-slideshow.is-feedback .branch-slideshow-feedback { opacity: 1; }
+@media (hover: hover) {
+  .branch-slideshow:hover .branch-slideshow-hint { opacity: 1; }
+}
+.branch-slideshow.is-feedback .branch-slideshow-hint { opacity: 0; }
 
 .president-vision {
   max-width: 1100px;

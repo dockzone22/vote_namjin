@@ -145,6 +145,8 @@ test("audience video titles use readable desktop and mobile sizing", () => {
 
 test("empty card photos stay blank and configured photos render with escaped attributes", () => {
   const result = render({ changeData: data => {
+    data.why[0].photo = null;
+    delete data.why[1].photos;
     data.why[1].photo = { src: "./president_assets/photo.jpg", alt: 'Photo "A" & B' };
   } });
   const entries = [...result.cards.innerHTML.matchAll(/<article class="branch-card"[\s\S]*?<\/article>/g)];
@@ -157,9 +159,21 @@ test("empty card photos stay blank and configured photos render with escaped att
   assert.equal(result.warnings.length, 0);
 });
 
+test("the public card renders its slideshow with one initially visible photo", () => {
+  const { cards } = render();
+  const publicCard = cards.innerHTML.match(/<article class="branch-card" id="why-public">[\s\S]*?<\/article>/)[0];
+  assert.match(publicCard, /<button type="button" class="branch-photo branch-slideshow" aria-label="사진 슬라이드쇼 일시정지">/);
+  assert.doesNotMatch(publicCard, /branch-slide-dot|branch-slide-play|branch-slideshow-controls/);
+  assert.match(publicCard, /교수님|%EA%B5%90%EC%88%98%EB%8B%98/);
+  assert.match(publicCard, /aria-hidden="false" class="is-current"/);
+  assert.equal((publicCard.match(/<img[^>]*aria-hidden="true"/g) || []).length, 2);
+  assert.match(publicCard, /object-position: 50% 40%/);
+});
+
 test("missing and invalid card photo data do not render broken image tags", () => {
   const result = render({ changeData: data => {
     delete data.why[0].photo;
+    delete data.why[1].photos;
     data.why[1].photo = { src: "javascript:alert(1)", alt: "invalid" };
   } });
   assert.equal((result.cards.innerHTML.match(/class="branch-photo" aria-hidden="true"/g) || []).length, 2);
