@@ -63,7 +63,10 @@
         </div>
       </div>
     </div>
-    <div id="audience-videos" class="audience-videos" aria-label="대상별 영상"></div>
+    <div class="audience-layout">
+      <div id="audience-videos" class="audience-videos" aria-label="대상별 영상"></div>
+      <div id="audience-photos" class="audience-photos"></div>
+    </div>
   </section>
 
   <!-- 02. 왜 남진인가? -->
@@ -206,15 +209,6 @@
   </section>
 
 </main>
-
-<dialog id="video-dialog" class="video-dialog" aria-labelledby="video-dialog-title">
-  <div class="video-dialog-header">
-    <h2 id="video-dialog-title"></h2>
-    <button id="video-dialog-close" type="button" aria-label="영상 닫기" autofocus>×</button>
-  </div>
-  <div id="video-dialog-player" class="video-dialog-player"></div>
-  <a id="video-dialog-youtube" class="video-dialog-link" target="_blank" rel="noopener noreferrer">YouTube에서 보기 (새 탭) →</a>
-</dialog>
 
 <a id="back-top" class="back-top" href="#home" aria-label="맨 위로 이동" hidden>↑</a>
 <noscript><div class="noscript">콘텐츠와 메뉴를 정상적으로 표시하려면 JavaScript를 활성화해주세요.</div></noscript>

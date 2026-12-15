@@ -100,7 +100,7 @@ test("home elements keep the requested order and responsive layouts", () => {
   assert.doesNotMatch(home, /hero-actions|statement-link|href="#pledges"/);
   assert.match(html, /<section id="pledges"[\s\S]*?<h2>7대 목표, 22대 전략<\/h2>/);
   assert.match(css, /\.hero\s*\{[^}]*display: flex;[^}]*flex-direction: column;/);
-  assert.match(home, /<div class="hero-top">[\s\S]*class="hero-copy"[\s\S]*class="hero-media"[\s\S]*<\/div>\s*<div id="audience-videos"[^>]*><\/div>\s*<\/section>/);
+  assert.match(home, /<div class="hero-top">[\s\S]*class="hero-copy"[\s\S]*class="hero-media"[\s\S]*<div class="audience-layout">\s*<div id="audience-videos"[^>]*><\/div>\s*<div id="audience-photos"[^>]*><\/div>/);
   assert.match(css, /\.hero-top\s*\{[^}]*grid-template-columns: minmax\(0, 0\.84fr\) minmax\(0, 1fr\);[^}]*gap: 24px;/);
   assert.match(css, /@media \(min-width: 1025px\)[\s\S]*?\.hero-top\s*\{\s*align-items: start;\s*\}/);
   assert.match(css, /@media \(max-width: 640px\)[\s\S]*?\.hero-top\s*\{[^}]*grid-template-columns: minmax\(0, 1fr\);/);
@@ -110,9 +110,11 @@ test("home elements keep the requested order and responsive layouts", () => {
   assert.match(css, /\.hero-copy, \.hero-media\s*\{[^}]*width: 100%;[^}]*max-width: 1000px;/);
   assert.match(css, /\.hero-media\s*\{\s*justify-self: end;/);
   assert.doesNotMatch(css, /\.hero-actions\s*\{/);
-  assert.match(css, /\.audience-videos\s*\{[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);[^}]*gap: 12px;/);
-  assert.match(css, /\.audience-video-thumbnail\s*\{[^}]*aspect-ratio: 16 \/ 9;/);
-  assert.match(css, /@media \(max-width: 760px\)\s*\{\s*\.audience-videos\s*\{\s*grid-template-columns: 1fr;/);
+  assert.match(css, /\.audience-layout\s*\{[^}]*grid-template-columns: minmax\(0, 1fr\) minmax\(0, 3fr\);[^}]*grid-template-rows: minmax\(280px, auto\)/);
+  assert.match(css, /\.audience-videos\s*\{[^}]*grid-template-rows: repeat\(3, 1fr\);[^}]*gap: 12px;/);
+  assert.match(css, /\.audience-photos\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 760px\)\s*\{\s*\.audience-layout\s*\{\s*grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(max-width: 640px\)\s*\{\s*\.audience-photos\s*\{\s*grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(css, /\.hero-video-element\s*\{[^}]*width: 100%;[^}]*aspect-ratio: 16 \/ 9;/);
   assert.match(css, /\.pledge-overview-video\s*\{[^}]*width: 100%;[^}]*height: auto;/);
   assert.match(css, /\.campus-video-element\s*\{[^}]*width: 100%;[^}]*aspect-ratio: 16 \/ 9;/);
@@ -136,13 +138,6 @@ test("section boundary padding is halved across desktop, tablet and mobile", () 
   assert.equal(32 + 32, (64 + 64) / 2);
 });
 
-test("audience video titles use readable desktop and mobile sizing", () => {
-  assert.match(css, /\.audience-video-card\s*\{[^}]*color: var\(--navy\);[^}]*text-align: left;/);
-  assert.match(css, /\.audience-video-title\s*\{[^}]*padding: 16px 18px;[^}]*font-size: 20px;[^}]*font-weight: 700;/);
-  assert.match(css, /@media \(max-width: 760px\)\s*\{[^}]*\}[^}]*\.audience-video-title\s*\{\s*font-size: 18px;/);
-  assert.match(css, /\.audience-video-pending\s*\{[^}]*font-size: 13px;/);
-});
-
 test("empty card photos stay blank and configured photos render with escaped attributes", () => {
   const result = render({ changeData: data => {
     data.why[0].photo = null;
@@ -159,14 +154,12 @@ test("empty card photos stay blank and configured photos render with escaped att
   assert.equal(result.warnings.length, 0);
 });
 
-test("the public card renders its slideshow with one initially visible photo", () => {
+test("the public card renders one fixed photo without slideshow controls", () => {
   const { cards } = render();
   const publicCard = cards.innerHTML.match(/<article class="branch-card" id="why-public">[\s\S]*?<\/article>/)[0];
-  assert.match(publicCard, /<button type="button" class="branch-photo branch-slideshow" aria-label="사진 슬라이드쇼 일시정지">/);
-  assert.doesNotMatch(publicCard, /branch-slide-dot|branch-slide-play|branch-slideshow-controls/);
+  assert.doesNotMatch(publicCard, /<button|slideshow|슬라이드쇼/);
   assert.match(publicCard, /교수님|%EA%B5%90%EC%88%98%EB%8B%98/);
-  assert.match(publicCard, /aria-hidden="false" class="is-current"/);
-  assert.equal((publicCard.match(/<img[^>]*aria-hidden="true"/g) || []).length, 2);
+  assert.equal((publicCard.match(/<img/g) || []).length, 1);
   assert.match(publicCard, /object-position: 50% 40%/);
 });
 

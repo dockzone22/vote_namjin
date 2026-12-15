@@ -16,120 +16,161 @@ const safeUrl = value => {
 };
 
 const isStatementPage = document.body.classList.contains('page-statement') || location.pathname.endsWith('statement.html');
+const photoPosition = photo => /^\d{1,3}% \d{1,3}%$/.test(photo.position)
+  ? ` style="object-position: ${photo.position}"`
+  : '';
 
-function initBranchSlideshow(slideshow) {
-  const images = [...slideshow.querySelectorAll('img')];
-  const hint = slideshow.querySelector('.branch-slideshow-hint');
-  const feedback = slideshow.querySelector('.branch-slideshow-feedback');
+function initAudiencePhotos(container, groups) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const states = images.map(() => 'loading');
-  let current = 0;
-  let playing = !motion.matches;
-  let visible = false;
-  let timer = null;
-  let feedbackTimer = null;
-  let touchInteraction = false;
+  const updateLayout = () => {
+    const count = container.children.length;
+    container.hidden = count === 0;
+    container.classList.toggle('is-single', count === 1);
+    container.parentElement.classList.toggle('no-photos', count === 0);
+  };
 
-  function updateControls() {
-    hint.textContent = playing ? '클릭하여 정지' : '클릭하여 재생';
-    slideshow.setAttribute('aria-label', playing ? '사진 슬라이드쇼 일시정지' : '사진 슬라이드쇼 재생');
-  }
-
-  function show(index) {
-    if (states[index] !== 'loaded') return;
-    images.forEach((image, i) => {
-      image.classList.toggle('is-current', i === index);
-      image.setAttribute('aria-hidden', String(i !== index));
+  groups.forEach(group => {
+    const photos = (Array.isArray(group.photos) ? group.photos : []).flatMap(photo => {
+      const url = photo && safeUrl(photo.src);
+      if (!url) {
+        console.warn('유효하지 않은 대상별 사진 주소입니다.');
+        return [];
+      }
+      return [{ ...photo, url }];
     });
-    current = index;
-  }
+    if (!photos.length) return;
 
-  function schedule() {
-    const shouldRun = playing && visible && !document.hidden && current >= 0
-      && states[current] === 'loaded' && states.filter(state => state !== 'failed').length >= 2;
-    if (!shouldRun) {
-      if (timer !== null) window.clearTimeout(timer);
-      timer = null;
-      return;
-    }
-    if (timer !== null) return;
-    timer = window.setTimeout(() => {
-      timer = null;
-      for (let offset = 1; offset < images.length; offset++) {
-        const index = (current + offset) % images.length;
-        if (states[index] === 'loaded') {
-          show(index);
-          break;
-        }
-      }
-      schedule();
-    }, 4000);
-  }
+    const slide = document.createElement('button');
+    slide.type = 'button';
+    slide.className = 'audience-photo';
+    const hint = document.createElement('span');
+    hint.className = 'audience-photo-hint';
+    hint.setAttribute('aria-hidden', 'true');
+    slide.append(hint);
+    container.append(slide);
 
-  images.forEach((image, index) => {
-    function loaded() {
-      states[index] = 'loaded';
-      if (current < 0) show(index);
-      schedule();
-    }
-    function failed() {
-      states[index] = 'failed';
-      console.warn('슬라이드 사진을 불러오지 못했습니다:', image.src);
-      if (current === index) {
-        image.classList.remove('is-current');
-        image.setAttribute('aria-hidden', 'true');
-        current = -1;
-        const replacement = states.indexOf('loaded');
-        if (replacement >= 0) show(replacement);
-      }
-      schedule();
-    }
-    image.addEventListener('load', loaded);
-    image.addEventListener('error', failed);
-    if (image.complete) {
-      if (image.naturalWidth) loaded();
-      else failed();
-    }
-  });
-  slideshow.addEventListener('pointerdown', event => { touchInteraction = event.pointerType === 'touch'; });
-  slideshow.addEventListener('pointercancel', () => { touchInteraction = false; });
-  slideshow.addEventListener('click', () => {
-    playing = !playing;
-    updateControls();
-    schedule();
-    if (touchInteraction) {
-      if (feedbackTimer !== null) window.clearTimeout(feedbackTimer);
-      feedback.textContent = playing ? '재생 중' : '일시정지됨';
-      slideshow.classList.add('is-feedback');
-      feedbackTimer = window.setTimeout(() => {
-        slideshow.classList.remove('is-feedback');
-        feedbackTimer = null;
-      }, 1600);
-    }
-    touchInteraction = false;
-  });
-  document.addEventListener('visibilitychange', schedule);
-  motion.addEventListener('change', event => {
-    if (event.matches) playing = false;
-    updateControls();
-    schedule();
-  });
-  if ('IntersectionObserver' in window) {
-    new window.IntersectionObserver(entries => {
-      visible = entries[0].isIntersecting;
-      schedule();
-    }).observe(slideshow);
-  } else {
-    const checkVisibility = () => {
-      const rect = slideshow.getBoundingClientRect();
-      visible = rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
-      schedule();
+    let playing = !motion.matches;
+    let visible = false;
+    let timer = null;
+    let due = false;
+    let currentIndex = -1;
+    let currentImage = null;
+    let previousImage = null;
+    let ready = null;
+    const failed = new Set();
+    let observer;
+
+    const controls = () => {
+      slide.disabled = photos.length - failed.size <= 1;
+      hint.hidden = slide.disabled;
+      hint.textContent = playing ? '클릭하여 정지' : '클릭하여 재생';
+      const description = currentIndex < 0 ? group.label : photos[currentIndex].alt;
+      slide.setAttribute('aria-label', slide.disabled
+        ? `${group.label}: ${description}`
+        : `${group.label}: ${description}, ${playing ? '슬라이드쇼 일시정지' : '슬라이드쇼 재생'}`);
     };
-    window.addEventListener('scroll', checkVisibility, { passive: true });
-    window.addEventListener('resize', checkVisibility);
-    checkVisibility();
-  }
-  updateControls();
+    const running = () => playing && visible && !document.hidden && !slide.disabled;
+    const sync = () => {
+      if (!running()) {
+        if (timer !== null) window.clearTimeout(timer);
+        timer = null;
+        due = false;
+      } else if (currentIndex >= 0 && timer === null && !due) {
+        timer = window.setTimeout(() => {
+          timer = null;
+          due = true;
+          if (ready) advance();
+        }, 3000);
+      }
+    };
+    const nextIndex = start => {
+      for (let offset = 0; offset < photos.length; offset++) {
+        const index = (start + offset) % photos.length;
+        if (index !== currentIndex && !failed.has(index)) return index;
+      }
+      return -1;
+    };
+    const loadNext = start => {
+      const index = nextIndex(start);
+      if (index < 0) {
+        controls();
+        sync();
+        if (currentIndex < 0) {
+          slide.remove();
+          if (observer) observer.disconnect();
+          document.removeEventListener('visibilitychange', sync);
+          motion.removeEventListener('change', onMotionChange);
+          if (!observer) {
+            window.removeEventListener('scroll', checkVisibility);
+            window.removeEventListener('resize', checkVisibility);
+          }
+          updateLayout();
+        }
+        return;
+      }
+      const photo = photos[index];
+      const image = document.createElement('img');
+      image.alt = photo.alt;
+      image.setAttribute('aria-hidden', 'true');
+      if (/^\d{1,3}% \d{1,3}%$/.test(photo.position)) image.style.objectPosition = photo.position;
+      image.addEventListener('load', () => {
+        ready = { index, image };
+        if (currentIndex < 0 || (due && running())) advance();
+      }, { once: true });
+      image.addEventListener('error', () => {
+        console.warn('대상별 사진을 불러오지 못했습니다:', photo.url);
+        failed.add(index);
+        loadNext((index + 1) % photos.length);
+      }, { once: true });
+      image.src = photo.url;
+    };
+    const advance = () => {
+      if (!ready) return;
+      if (previousImage) previousImage.remove();
+      previousImage = currentImage;
+      currentImage = ready.image;
+      currentIndex = ready.index;
+      ready = null;
+      due = false;
+      slide.insertBefore(currentImage, hint);
+      if (previousImage) currentImage.getBoundingClientRect();
+      currentImage.classList.add('is-current');
+      controls();
+      loadNext((currentIndex + 1) % photos.length);
+      sync();
+    };
+    const checkVisibility = () => {
+      const rect = slide.getBoundingClientRect();
+      visible = rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+      sync();
+    };
+    const onMotionChange = event => {
+      if (event.matches) playing = false;
+      controls();
+      sync();
+    };
+    slide.addEventListener('click', () => {
+      playing = !playing;
+      controls();
+      sync();
+    });
+    document.addEventListener('visibilitychange', sync);
+    motion.addEventListener('change', onMotionChange);
+    if ('IntersectionObserver' in window) {
+      observer = new window.IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        sync();
+      });
+      observer.observe(slide);
+    } else {
+      window.addEventListener('scroll', checkVisibility, { passive: true });
+      window.addEventListener('resize', checkVisibility);
+      checkVisibility();
+    }
+    controls();
+    loadNext(0);
+  });
+  updateLayout();
 }
 
 // 1. 내비게이션 주 메뉴 렌더링
@@ -215,45 +256,17 @@ if (!isStatementPage) {
   }
 
   const audienceContainer = document.getElementById('audience-videos');
-  const videoDialog = document.getElementById('video-dialog');
-  if (audienceContainer && videoDialog && Array.isArray(data.audienceVideos)) {
-    const dialogTitle = document.getElementById('video-dialog-title');
-    const dialogPlayer = document.getElementById('video-dialog-player');
-    const dialogLink = document.getElementById('video-dialog-youtube');
-    const closeButton = document.getElementById('video-dialog-close');
-    const videos = data.audienceVideos.map(item => ({ ...item, id: youtubeId(item.url) }));
-    let opener = null;
+  if (audienceContainer && Array.isArray(data.audienceVideos)) {
+    audienceContainer.innerHTML = data.audienceVideos.map(item => {
+      const title = escapeHTML(item.title);
+      return youtubeId(item.url)
+        ? `<a class="audience-video-button" href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${title}</a>`
+        : `<span class="audience-video-button is-pending">${title}<small>준비 중</small></span>`;
+    }).join('');
+  }
 
-    audienceContainer.innerHTML = videos.map((item, index) => `
-      <button type="button" class="audience-video-card" data-video-index="${index}"${item.id ? '' : ' disabled'}>
-        <span class="audience-video-thumbnail">
-          ${item.id ? `<img src="https://i.ytimg.com/vi/${item.id}/hqdefault.jpg" alt="" loading="lazy">` : ''}
-          <span class="audience-video-play" aria-hidden="true">▶</span>
-        </span>
-        <span class="audience-video-title">${escapeHTML(item.title)}</span>
-        ${item.id ? '' : '<span class="audience-video-pending">준비 중</span>'}
-      </button>
-    `).join('');
-    audienceContainer.querySelectorAll('button:not(:disabled)').forEach(button => {
-      button.addEventListener('click', () => {
-        const video = videos[Number(button.dataset.videoIndex)];
-        opener = button;
-        dialogTitle.textContent = video.title;
-        dialogLink.href = `https://www.youtube.com/watch?v=${video.id}`;
-        dialogPlayer.replaceChildren(createYoutubePlayer(video.id, video.title, true));
-        videoDialog.showModal();
-      });
-    });
-    closeButton.addEventListener('click', () => videoDialog.close());
-    videoDialog.addEventListener('cancel', event => {
-      event.preventDefault();
-      videoDialog.close();
-    });
-    videoDialog.addEventListener('close', () => {
-      dialogPlayer.replaceChildren();
-      if (opener) opener.focus();
-      opener = null;
-    });
+  if (Array.isArray(data.audiencePhotos) && document.getElementById('audience-photos')) {
+    initAudiencePhotos(document.getElementById('audience-photos'), data.audiencePhotos);
   }
 
   // (2) 왜 남진인가? 카드 렌더링
@@ -261,23 +274,9 @@ if (!isStatementPage) {
     setHTML('why-branches', data.why.map((item, index) => {
       const photoUrl = safeUrl(item.photo && item.photo.src);
       if (item.photo && item.photo.src && !photoUrl) console.warn('유효하지 않은 카드 사진 주소입니다.');
-      const photos = Array.isArray(item.photos) ? item.photos.filter(Boolean).map(photo => ({
-        ...photo, url: safeUrl(photo.src)
-      })).filter(photo => {
-        if (!photo.url) console.warn('유효하지 않은 슬라이드 사진 주소입니다.');
-        return photo.url;
-      }) : [];
-      const photoHTML = photos.length > 1 ? `
-        <button type="button" class="branch-photo branch-slideshow" aria-label="사진 슬라이드쇼 일시정지">
-          ${photos.map((photo, i) => `<img src="${escapeHTML(photo.url)}" alt="${escapeHTML(photo.alt)}" aria-hidden="${i !== 0}" class="${i === 0 ? 'is-current' : ''}" style="object-position: ${/^\d{1,3}% \d{1,3}%$/.test(photo.position) ? photo.position : '50% 50%'}">`).join('')}
-          <span class="branch-slideshow-hint" aria-hidden="true">클릭하여 정지</span>
-          <span class="branch-slideshow-feedback" aria-hidden="true"></span>
-        </button>` : photos.length === 1 ? `
-          <div class="branch-photo">
-            <img src="${escapeHTML(photos[0].url)}" alt="${escapeHTML(photos[0].alt)}" loading="lazy" style="object-position: ${/^\d{1,3}% \d{1,3}%$/.test(photos[0].position) ? photos[0].position : '50% 50%'}">
-          </div>` : `
+      const photoHTML = `
           <div class="branch-photo"${photoUrl ? '' : ' aria-hidden="true"'}>
-            ${photoUrl ? `<img src="${escapeHTML(photoUrl)}" alt="${escapeHTML(item.photo.alt)}" loading="lazy">` : ''}
+            ${photoUrl ? `<img src="${escapeHTML(photoUrl)}" alt="${escapeHTML(item.photo.alt)}" loading="lazy"${photoPosition(item.photo)}>` : ''}
           </div>`;
       return `
         <article class="branch-card" id="why-${escapeHTML(item.id)}">
@@ -291,10 +290,6 @@ if (!isStatementPage) {
         </article>
       `;
     }).join(''));
-    const branches = document.getElementById('why-branches');
-    if (typeof branches.querySelectorAll === 'function') {
-      branches.querySelectorAll('.branch-slideshow').forEach(initBranchSlideshow);
-    }
   }
 
   if (data.presidentVision && document.getElementById('president-vision')) {

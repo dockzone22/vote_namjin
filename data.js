@@ -21,18 +21,39 @@ window.SITE_DATA = {
     title: '남진 총장 후보 대표 영상'
   },
   audienceVideos: [
-    { title: '교수님들께', url: 'https://youtu.be/iHnThka7FF4' },
-    { title: '직원·조교 선생님들께', url: 'https://youtu.be/SSpLZfB45K8' },
-    { title: '학생 여러분들께', url: 'https://youtu.be/DDfghHT_JrE' }
+    { title: '교수님들께 드리는 약속', url: 'https://youtu.be/iHnThka7FF4' },
+    { title: '직원 조교 선생님들께 드리는 약속', url: 'https://youtu.be/SSpLZfB45K8' },
+    { title: '학생 여러분들께 드리는 약속', url: 'https://youtu.be/DDfghHT_JrE' }
   ],
-  // 사진은 photo 또는 photos 배열에 src, alt와 선택적인 position(예: '50% 40%')을 입력합니다.
+  audiencePhotos: [
+    { label: '교외 활동', photos: [
+      { src: './president_assets/away/성과공유회단체사진.png', alt: '성과공유회 단체사진', position: '30% 50%' },
+      { src: './president_assets/away/성과공유회발표사진.jpg', alt: '성과공유회에서 발표하는 남진 교수', position: '50% 40%' },
+      { src: './president_assets/away/오세훈시장이랑.jpg', alt: '교외 활동 사진 3', position: '50% 50%' },
+      { src: './president_assets/away/ddfd.jpg', alt: '교외 활동 사진 4', position: '50% 50%' },
+      { src: './president_assets/away/DF2A7791.jpg', alt: '교외 활동 사진 5', position: '50% 50%' },
+      { src: './president_assets/away/DF2A7860.jpg', alt: '교외 활동 사진 6', position: '50% 50%' },
+      { src: './president_assets/away/KakaoTalk_20261118_190931234.jpg', alt: '교외 활동 사진 7', position: '50% 50%' },
+      { src: './president_assets/away/KakaoTalk_20261118_191329332.jpg', alt: '교외 활동 사진 8', position: '50% 50%' },
+      { src: './president_assets/away/KakaoTalk_20261118_191617301.jpg', alt: '교외 활동 사진 9', position: '50% 50%' },
+      { src: './president_assets/away/PYH2025112703980001301_P4.jpg', alt: '교외 활동 사진 10', position: '50% 50%' }
+    ] },
+    { label: '교내 활동', photos: [
+      { src: './president_assets/home/19p 상단.jpg', alt: '교내 활동 사진 1', position: '50% 50%' },
+      { src: './president_assets/home/2026_1학기 졸업식.jpg', alt: '2026년 1학기 졸업식', position: '50% 50%' },
+      { src: './president_assets/home/20250604_도시공학과 졸업전시회 (1).jpg', alt: '도시공학과 졸업전시회 1', position: '50% 50%' },
+      { src: './president_assets/home/20250604_도시공학과 졸업전시회 (2).jpg', alt: '도시공학과 졸업전시회 2', position: '50% 50%' },
+      { src: './president_assets/home/20251128_도시인의밤 (1).jpg', alt: '도시인의 밤', position: '50% 50%' },
+      { src: './president_assets/home/KakaoTalk_20260601_173547339_02.jpg', alt: '교내 활동 사진 6', position: '50% 50%' },
+      { src: './president_assets/home/KakaoTalk_20261118_191525367.jpg', alt: '교내 활동 사진 7', position: '50% 50%' },
+      { src: './president_assets/home/KakaoTalk_20261118_191722633.jpg', alt: '교내 활동 사진 8', position: '50% 50%' },
+      { src: './president_assets/home/KakaoTalk_20261123_144839777_04.jpg', alt: '교내 활동 사진 9', position: '50% 50%' }
+    ] }
+  ],
+  // 사진은 src, alt와 선택적인 position(예: '50% 40%')을 입력합니다.
   why: [
     { id: 'uos', title: '대학을 깊이 이해하는 경험', description: '약 24년간 교육과 연구, 대학 행정의 현장에서 서울시립대학교와 함께해 왔습니다. 기획처장과 연구·산학협력 보직을 맡고 대형 교육·연구사업을 이끌며 대학의 미래를 준비했습니다. 현장에서 쌓은 이해와 실행력으로 우리 대학에 필요한 변화를 만들어 내겠습니다.', photo: { src: './president_assets/교수님_악수사진.jpg', alt: '도시공간정책 국제컨퍼런스에서 악수하시는 남진 교수님' } },
-    { id: 'public', title: '대학의 가능성을 넓히는 연결', description: '서울시의 비전과 실천전략을 함께 만들며 중앙정부·지자체·공공기관·민간기업과 긴밀한 협력관계를 쌓아 왔습니다. 언제든 마주 앉아 대학의 과제를 논의할 수 있는 협력 기반을 우리 대학의 성장으로 연결하겠습니다. 필요한 재원과 공간 확보에 총장이 앞장서고, 그 성과는 구성원 모두에게 돌아가도록 하겠습니다.', photos: [
-      { src: './president_assets/교수님_서울시.jpg', alt: 'G3서울플랜 시민보고회 단체사진', position: '50% 40%' },
-      { src: './president_assets/성과공유회단체사진.png', alt: '성과공유회 단체사진', position: '50% 50%' },
-      { src: './president_assets/성과공유회발표사진.jpg', alt: '성과공유회에서 발표하는 남진 교수', position: '50% 40%' }
-    ] }
+    { id: 'public', title: '대학의 가능성을 넓히는 연결', description: '서울시의 비전과 실천전략을 함께 만들며 중앙정부·지자체·공공기관·민간기업과 긴밀한 협력관계를 쌓아 왔습니다. 언제든 마주 앉아 대학의 과제를 논의할 수 있는 협력 기반을 우리 대학의 성장으로 연결하겠습니다. 필요한 재원과 공간 확보에 총장이 앞장서고, 그 성과는 구성원 모두에게 돌아가도록 하겠습니다.', photo: { src: './president_assets/교수님_서울시.jpg', alt: 'G3서울플랜 시민보고회 단체사진', position: '50% 40%' } }
   ],
   // 총장상 배너와 카드 문구. 설명은 빈 문자열로 두면 표시되지 않으며 \n으로 줄을 바꿀 수 있습니다.
   presidentVision: {

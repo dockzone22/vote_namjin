@@ -23,8 +23,8 @@
 
 ## 향후 콘텐츠 입력 가이드 (`data.js`)
 - **SNS 링크**: `socialLinks`의 Instagram과 YouTube `url`에 전체 채널 주소를 입력. 비어 있는 링크는 표시되지 않음
-- **대표·대상별 영상**: `data.js`의 `heroVideo.src`와 `audienceVideos` 각 항목의 `url`에 유튜브 주소 입력. 대표 영상은 소리를 켠 자동 재생을 시도하지만 브라우저 정책이나 사용자 설정에 따라 차단될 수 있으며, 이 경우 재생 버튼을 이용함. 대상별 주소가 비어 있으면 준비 중으로 표시되며, 주소 입력 시 썸네일과 모달 재생이 활성화됨. 로컬에서는 파일을 직접 여는 대신 프로젝트 폴더에서 `python -m http.server 8000`을 실행하고 `http://localhost:8000`으로 확인
-- **왜 남진인가? 카드**: `data.js`의 `why` 배열에서 설명과 `photo` 또는 `photos` 배열을 수정. 각 사진의 `src`, `alt`와 선택적 `position`(예: `'50% 40%'`)을 지정하며 사진이 여러 장이면 슬라이드쇼로 표시. 사진을 클릭하거나 키보드로 선택해 자동 전환을 정지·재개
+- **대표·대상별 영상**: `data.js`의 `heroVideo.src`와 `audienceVideos` 각 항목의 `url`에 유튜브 주소 입력. 대표 영상은 소리를 켠 자동 재생을 시도하지만 브라우저 정책이나 사용자 설정에 따라 차단될 수 있으며, 이 경우 재생 버튼을 이용함. 대상별 주소가 비어 있으면 준비 중으로 표시되며, 주소 입력 시 새 탭에서 열림. 오른쪽 두 슬라이드쇼는 `audiencePhotos`의 각 `photos` 배열에 파일명 순서대로 `src`, `alt`, `position`을 명시해 관리하며 사진을 클릭하거나 키보드로 정지·재개함. 로컬에서는 파일을 직접 여는 대신 프로젝트 폴더에서 `python -m http.server 8000`을 실행하고 `http://localhost:8000`으로 확인
+- **왜 남진인가? 카드**: `data.js`의 `why` 배열에서 설명과 고정 `photo`의 `src`, `alt`, 선택적 `position`(예: `'50% 40%'`)을 수정.
 - **세 가지 총장상**: `data.js`의 `presidentVision`에서 배너의 `subtitle`(보조 제목), `message`(핵심 메시지), `description`(설명)과 `cards`의 `number`, `title`, `description`을 수정. 설명은 비워 두면 표시되지 않으며 문자열 안의 `\n`으로 줄바꿈
 - **걸어온 길**: `data.js`의 `education` 배열에서 학력, `journey` 배열의 분야별 `items`에서 경력 (`period`, `title`), `journeyPhoto`에서 사진 경로와 대체텍스트 수정. 대표 경력은 해당 항목에 `featured: true`를 추가하여 지정하며, 생략하면 일반 경력으로 표시됨
 - **7대 목표, 22대 전략**: `data.js`의 `pledges7`에서 목표별 선택적 `intro`와 `details` 배열을 관리. 각 전략의 `description`은 실행항목별 문자열 배열로 입력하며 기존 문자열도 그대로 표시. 선택적인 `items`는 `{ title, description }` 배열이며, 미입력 항목은 준비 중으로 표시
