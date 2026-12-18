@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
 const data = await readFile(new URL('../data.js', import.meta.url), 'utf8');
-const html = await Promise.all(['../index.html', '../statement.html']
+const html = await Promise.all(['../campaign.html', '../statement.html']
   .map(path => readFile(new URL(path, import.meta.url), 'utf8')));
 
 function render(statement, changeData = () => {}) {

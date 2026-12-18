@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
 
-const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const html = await readFile(new URL('../campaign.html', import.meta.url), 'utf8');
 const dataSource = await readFile(new URL('../data.js', import.meta.url), 'utf8');
 const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
 const ids = ['why', 'journey', 'pledges', 'campus', 'downloads', 'cardnews', 'archive'];

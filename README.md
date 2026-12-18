@@ -3,7 +3,8 @@
 빌드·설치 없이 작동하는 순수 HTML/CSS/JavaScript 기반의 선거 홍보 웹사이트입니다.
 
 ## 파일 구조
-- `index.html`: 메인 페이지 (홈, 왜 남진인가, 걸어온 길, 7대 목표·22대 전략, 캠퍼스 환경개선 영상, 파일 받기, 공약집 살펴보기, 아카이브)
+- `index.html`, `thank-you.css`: 첫 진입 감사 인사 페이지와 스타일. 문구와 버튼 주소는 `index.html`에서 수정
+- `campaign.html`: 기존 선거운동 홈페이지 (홈, 왜 남진인가, 걸어온 길, 7대 목표·22대 전략, 캠퍼스 환경개선 영상, 파일 받기, 공약집 살펴보기, 아카이브)
 - `statement.html`: 별도 '소견서' 페이지 (준비 중 안내 및 메인 복귀 링크, 동일 디자인/메뉴 체계 공유)
 - `styles.css`: 디자인 시스템 (색상 변수, 반응형 레이아웃, 카드, 공약 아코디언, 아카이브 호버 버튼 등)
 - `data.js`: 메뉴, 왜 남진인가 카드, 걸어온 길 경력 목록, 7대 목표·22대 전략, 영상 설정, 파일 목록, 아카이브 데이터
@@ -31,7 +32,7 @@
 - **미래 캠퍼스 영상**: YouTube 업로드 후 `data.js`의 `campusVideo.url`에 영상 링크를 입력. 비어 있으면 준비 중 플레이스홀더가 표시되며, 링크가 입력되면 YouTube 플레이어가 표시됨.
 - **공약집 뷰어**: `downloads`에서 `id: 'pledge-book'`인 항목의 URL을 다운로드와 공유. 현재 PDF는 낱장과 펼침면이 섞여 있어 `singlePage: true`로 한 페이지씩 표시. 낱장만 있는 PDF로 교체할 때 이 설정을 제거하면 넓은 화면에서 표지 다음부터 두 페이지씩 표시. 기존 `cardNews` 데이터는 보존되지만 뷰어에 표시되지 않음
 - **소견서 본문**: `statement.html`의 `#statement-content` 영역 활성화 및 내용/PDF 등록
-- **다운로드 파일**: `president_assets` 폴더에 PDF를 넣고 `downloads` 항목의 `url`에 './president_assets/파일명.pdf' 입력. GitHub Pages에서 제공하려면 PDF와 `vendor/pdfjs/`를 포함한 뷰어 파일도 저장소에 포함해야 함. PDF.js는 모바일과 PC에서 동일한 조작을 제공하기 위해 사용하며, 5.4.624는 프로젝트의 Node 버전 조건과 호환되는 배포판임
+- **다운로드 파일**: `president_assets` 폴더에 PDF를 넣고 `downloads` 항목의 `url`에 './president_assets/파일명.pdf' 입력. 공약집을 변경할 때는 `index.html`의 공약집 다운로드 링크도 같은 경로로 수정. GitHub Pages에서 제공하려면 PDF와 `vendor/pdfjs/`를 포함한 뷰어 파일도 저장소에 포함해야 함. PDF.js는 모바일과 PC에서 동일한 조작을 제공하기 위해 사용하며, 5.4.624는 프로젝트의 Node 버전 조건과 호환되는 배포판임
 
 ## 홈페이지 운영
 
@@ -42,9 +43,9 @@
 3. 변경할 파일을 검토한 뒤 commit·push합니다. PDF와 이미지도 Git에 포함되어야 GitHub Pages에서 제공됩니다.
 4. GitHub Pages 배포가 완료됐는지 확인한 뒤 공식 주소에서 실제 화면과 링크를 확인합니다.
 
-공식 주소의 루트 `CNAME`은 `namjin.uos.ac.kr`이어야 합니다. 현재 로컬 `CNAME`은 `namjin.kr`이지만 원격 `main`은 이미 `namjin.uos.ac.kr`입니다. 로컬 변경을 보존하면서 원격 변경을 동기화한 뒤 GitHub Pages 사용자 지정 도메인 설정과 일치하는지 확인하세요.
+공식 주소의 루트 `CNAME`은 `namjin.uos.ac.kr`이어야 합니다. GitHub Pages 사용자 지정 도메인 설정과 일치하는지 확인하세요.
 
-두 HTML 파일에는 `noindex, nofollow` 메타 태그가 있습니다. GitHub Pages는 Worker의 검색 설정과 비밀번호 인증을 적용하지 않으므로 검색 노출을 원한다면 해당 태그를 별도로 검토해야 합니다. GitHub Pages에 게시된 파일은 공개됩니다.
+HTML 페이지에는 `noindex, nofollow` 메타 태그가 있습니다. GitHub Pages는 Worker의 검색 설정과 비밀번호 인증을 적용하지 않으므로 검색 노출을 원한다면 해당 태그를 별도로 검토해야 합니다. GitHub Pages에 게시된 파일은 공개됩니다.
 
 ### 일시적으로 사이트 내리기
 

@@ -185,7 +185,7 @@ if (data.menu && document.getElementById('menu')) {
         isCurrent = true;
       }
     } else {
-      href = isStatementPage ? `./index.html#${escapeHTML(item.id)}` : `#${escapeHTML(item.id)}`;
+      href = isStatementPage ? `./campaign.html#${escapeHTML(item.id)}` : `#${escapeHTML(item.id)}`;
     }
 
     const activeClass = isCurrent ? ' class="active"' : '';

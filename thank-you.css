@@ -1,0 +1,129 @@
+:root {
+  color: #001a36;
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f3f6f9;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.thank-you {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 64px clamp(24px, 6vw, 96px);
+}
+
+.thank-you-content {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.thank-you-heading {
+  margin: 0;
+  font-size: clamp(30px, 3.125vw, 47.5px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.045em;
+}
+
+.thank-you-heading span,
+.thank-you-heading strong {
+  display: block;
+}
+
+.thank-you-heading strong {
+  color: #004094;
+  font-size: 1.3em;
+  font-weight: 800;
+}
+
+.thank-you-signature {
+  margin: 28px 0 0;
+  font-size: clamp(24px, 2.5vw, 38px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.thank-you-links {
+  display: grid;
+  gap: 12px;
+}
+
+.thank-you-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.thank-you-links a {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px;
+  border: 1px solid #004094;
+  border-radius: 8px;
+  background: #fff;
+  color: #004094;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.thank-you-links .thank-you-primary {
+  min-height: 88px;
+  background: #004094;
+  color: #fff;
+  font-size: 20px;
+}
+
+.thank-you-links a:hover {
+  background: #e5eef8;
+}
+
+.thank-you-links .thank-you-primary:hover {
+  background: #001a36;
+}
+
+.thank-you-links a:focus-visible {
+  outline: 3px solid #0077c8;
+  outline-offset: 4px;
+}
+
+@media (min-width: 901px) {
+  .thank-you-heading span,
+  .thank-you-heading strong { white-space: nowrap; }
+}
+
+@media (max-width: 900px) {
+  .thank-you-content {
+    max-width: 560px;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .thank-you-heading { font-size: clamp(20px, 5.5vw, 30px); }
+  .thank-you-signature {
+    margin-top: 20px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .thank-you-secondary { grid-template-columns: 1fr; }
+}

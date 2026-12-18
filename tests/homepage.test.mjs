@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 const appSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
 const dataSource = await readFile(new URL("../data.js", import.meta.url), "utf8");
-const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const html = await readFile(new URL("../campaign.html", import.meta.url), "utf8");
 const statementHtml = await readFile(new URL("../statement.html", import.meta.url), "utf8");
 const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
 
@@ -51,6 +51,12 @@ test("section subtitles and footer promotional text are removed without removing
   assert.match(html, /id="pledge-viewer"/);
   assert.match(html, /id="download-list"/);
   assert.doesNotMatch(appSource, /campus-intro-text/);
+});
+
+test("statement navigation returns to campaign sections", () => {
+  const { menu } = render({ statement: true });
+  assert.match(menu.innerHTML, /href="\.\/campaign\.html#why"/);
+  assert.doesNotMatch(menu.innerHTML, /index\.html#/);
 });
 
 test("president vision places the three items inside the banner without empty descriptions", () => {

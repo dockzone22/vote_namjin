@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 const dataSource = await readFile(new URL("../data.js", import.meta.url), "utf8");
 const appSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
-const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const html = await readFile(new URL("../campaign.html", import.meta.url), "utf8");
 const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
 
 function render(changeData = () => {}) {
